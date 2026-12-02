@@ -1,0 +1,23 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "iOS 12 build check on shanghai-mac",
+      "description": "When the agent stops and ios/ changed since the last passing check, ask, then sync to shanghai-mac and run XcodeGen plus an incremental unsigned xcodebuild (iPhoneOS17.5.sdk, arm64-apple-ios12.0). Compiler errors go back to the agent for at most 3 auto-fix rounds. For a Release check run ./scripts/kiro-ios-verify.sh --build or /ios-verify.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "./scripts/kiro-ios-verify.sh"
+      },
+      "timeout": 900,
+      "confirm": {
+        "question": "ios/ changed. Run the iOS 12 build check on shanghai-mac?",
+        "confirmCommand": "./scripts/kiro-ios-verify.sh --confirm",
+        "options": [
+          { "id": "run", "label": "Run check", "run": true },
+          { "id": "skip", "label": "Not now", "run": false }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "iOS 12 API scan on Swift save",
+      "description": "After the agent saves a Swift file under ios/, scan it for iOS 13+ APIs and report path:line:col violations. Fires on agent edits only; run ./scripts/check-ios12-apis.sh by hand after editor saves.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)ios/.+\\.swift$",
+      "action": {
+        "type": "command",
+        "command": "./scripts/check-ios12-apis.sh \"{{filePath}}\""
+      },
+      "timeout": 30
+    },
+    {
+      "name": "iOS 12 API scan on Swift create",
+      "description": "Same scan when the agent creates a new Swift file under ios/.",
+      "trigger": "PostFileCreate",
+      "matcher": "(^|/)ios/.+\\.swift$",
+      "action": {
+        "type": "command",
+        "command": "./scripts/check-ios12-apis.sh \"{{filePath}}\""
+      },
+      "timeout": 30
+    }
+  ]
+}
