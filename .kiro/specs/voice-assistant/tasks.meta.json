@@ -1,0 +1,1092 @@
+{
+  "pbtResults": {
+    "1.6 Write property test for History in `HistoryPropertyTests.swift`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796322595923
+    }
+  },
+  "executionHistory": {
+    "1.1 Add every new fixed string to `Copy.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930070
+      },
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318953253
+      },
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796319562900
+      }
+    ],
+    "1.2 Create `ClippedText.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930148
+      },
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318954020
+      },
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796319563293
+      }
+    ],
+    "1.3 Create `History.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930196
+      },
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796319574585
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322399155
+      }
+    ],
+    "1.4 Write unit tests for Clipped_Text and History in `ClippedTextHistoryTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930233
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322491903
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322614832
+      }
+    ],
+    "1.5 Write property test for Clipped_Text in `ClippedTextPropertyTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930289
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322492958
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322615870
+      }
+    ],
+    "1.6 Write property test for History in `HistoryPropertyTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930324
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322493673
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322616691
+      }
+    ],
+    "2.1 Create `AskModels.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930380
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322491543
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322617748
+      }
+    ],
+    "2.2 Create `WriteModels.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930438
+      },
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796319575067
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322399333
+      }
+    ],
+    "2.3 Write unit tests for request bodies in `RequestModelTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930496
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322718086
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322817773
+      }
+    ],
+    "2.4 Write property test for Write_Request field rules in `WriteRequestPropertyTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930546
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322494624
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322618549
+      }
+    ],
+    "3.1 Create `AskValidator.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930595
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322719154
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322815749
+      }
+    ],
+    "3.2 Create `WriteValidator.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930655
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322719980
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322815919
+      }
+    ],
+    "3.3 Create `AskFixtures.swift` and `WriteFixtures.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930704
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322721017
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322816685
+      }
+    ],
+    "3.4 Write unit tests for both validators in `AskWriteValidatorTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930740
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322822302
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323150848
+      }
+    ],
+    "3.5 Add ask and write generators in `AskWriteGenerators.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930779
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322822471
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323150032
+      }
+    ],
+    "3.6 Write property test for Ask_Validator totality in `AskTotalityPropertyTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930819
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323154867
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323245549
+      }
+    ],
+    "3.7 Write property test for the Ask_Unknown_Result in `AskUnknownPropertyTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930857
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323155156
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323246379
+      }
+    ],
+    "3.8 Write property test for valid ask responses in `AskValidPropertyTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930895
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323155939
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323247449
+      }
+    ],
+    "3.9 Write property test for Write_Validator totality in `WriteTotalityPropertyTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930932
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323156992
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323248501
+      }
+    ],
+    "3.10 Write property test for write validation in `WriteValidationPropertyTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318930987
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323157890
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323249300
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931030
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324684471
+      }
+    ],
+    "5.1 Extend `MockAPI.swift` with `askOutcome(for:text:now:timeZone:)` and `writeOutcome(for:request:)`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931080
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322823582
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323148940
+      }
+    ],
+    "5.2 Extend `APIClient.swift` with `ask` and `write`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931146
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322826591
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323147878
+      }
+    ],
+    "5.3 Extend `ResultPresentation.swift` for Voice and Write failures": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931223
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322721762
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322818547
+      }
+    ],
+    "5.4 Create `AskService.swift` and `WriteService.swift` in LazarusKit": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931281
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323255689
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323457682
+      }
+    ],
+    "5.5 Write unit tests for Mock_API ask/write routing in `MockAPIAskWriteTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931330
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323256862
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323457756
+      }
+    ],
+    "5.6 Write unit tests for `APIClient.ask` and `write` in `APIClientAskWriteTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931379
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323257906
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323458431
+      }
+    ],
+    "5.7 Write unit tests for the services in `AskWriteServiceTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931415
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323469335
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323583786
+      }
+    ],
+    "5.8 Write property test for Mock_API keyword routing in `MockAPIRoutingPropertyTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931454
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323258967
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323459487
+      }
+    ],
+    "5.9 Write property test for reminder fixture option times in `ReminderFixturePropertyTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931487
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323259899
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323460300
+      }
+    ],
+    "6.1 Create `SavePlan.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931523
+      },
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796319576458
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322406091
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322482162
+      }
+    ],
+    "6.2 Write unit tests for Save_Plan and draft logic in `SavePlanTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931557
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322624434
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322708200
+      }
+    ],
+    "6.3 Write property test for clarification application in `ClarificationPropertyTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931611
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322625467
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322709246
+      }
+    ],
+    "6.4 Write property test for Save_Plan in `SavePlanPropertyTests.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931672
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322626195
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322710223
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931721
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324685239
+      }
+    ],
+    "8.1 Add usage strings to `ios/Lazarus/Info.plist`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931789
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323469390
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323666156
+      }
+    ],
+    "8.2 Add the Onboarding_Flag to `AppSettingsStore.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931854
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323469461
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323581926
+      }
+    ],
+    "8.3 Create `ios/Lazarus/TabActivityStopping.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931913
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323470529
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323581985
+      }
+    ],
+    "9.1 Create `OnboardingViewController.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931955
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323670725
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323797179
+      }
+    ],
+    "9.2 Update `HomeViewController.swift` for the Visual tab": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318931984
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323471410
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323582866
+      }
+    ],
+    "9.3 Update `SettingsViewController.swift` to work as a tab root": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932015
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323584904
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323664135
+      }
+    ],
+    "9.4 Build the root selection and tab bar in `AppDelegate.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932046
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323800767
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323968314
+      }
+    ],
+    "10.1 Create `SpeechListener.swift` (app target only)": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932074
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323585881
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323665170
+      }
+    ],
+    "10.2 Create `VoiceViewController.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932141
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323670780
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323797428
+      }
+    ],
+    "10.3 Add the Voice tab to the tab bar in `AppDelegate.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932193
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323971459
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324189456
+      }
+    ],
+    "11.1 Create `EventKitSaving.swift` (app target only) and add the saver to `AppDependencies` in `AppDelegate.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932238
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323671584
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323798313
+      }
+    ],
+    "11.2 Create `ConfirmationCardViewController.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932287
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323801757
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323968433
+      }
+    ],
+    "11.3 Wire \"Review Reminder\" / \"Review Event\" into `VoiceViewController.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932346
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323972248
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324187460
+      }
+    ],
+    "11.4 Wire \"Review Reminder\" / \"Review Event\" into `ResultCardViewController.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932399
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323973101
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324188568
+      }
+    ],
+    "12.1 Add a language option to `SpeechReader.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932454
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324192405
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324218392
+      }
+    ],
+    "12.2 Create `WriteResultCardView.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932521
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324220826
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324325680
+      }
+    ],
+    "12.3 Create `WriteViewController.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932570
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324328169
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324406120
+      }
+    ],
+    "12.4 Add the Write tab to the tab bar in `AppDelegate.swift`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932615
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324408712
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324503595
+      }
+    ],
+    "13. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932661
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324686335
+      }
+    ],
+    "14.1 Run `swift test` and the API_Scan and record both results": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932695
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324508332
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324541665
+      }
+    ],
+    "14.2 Check repository hygiene": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932747
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324508395
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324542456
+      }
+    ],
+    "14.3 Run the remote Debug sync check": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932821
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324546460
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324603836
+      }
+    ],
+    "14.4 Run the Release Build_Check": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932872
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324606243
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324649543
+      }
+    ],
+    "14.5 Add the spec #2 entry to `docs/KIRO_LOG.md`": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932930
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324650399
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324680292
+      }
+    ],
+    "15. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "04c2ca6d-c4ae-4475-807b-d07ac8544d72",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796318932978
+      },
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324687005
+      }
+    ],
+    "1. Add fixed copy, Clipped_Text, and History to LazarusKit": [
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322616752
+      }
+    ],
+    "6. Implement Save_Plan and Confirmation_Card logic in LazarusKit": [
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322710275
+      }
+    ],
+    "2. Add ask and write request and response models": [
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796322817831
+      }
+    ],
+    "3. Implement Ask_Validator, Write_Validator, and fixtures": [
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323249357
+      }
+    ],
+    "5. Add Mock_API routing, API client methods, and Ask/Write services": [
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323583829
+      }
+    ],
+    "8. Add Info.plist keys, the Onboarding_Flag, and the tab activity protocol": [
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323666201
+      }
+    ],
+    "9. Build the onboarding screen and the tab bar root": [
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796323968384
+      }
+    ],
+    "11. Build the Confirmation_Card with EventKit, shared by Voice and Visual": [
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324188623
+      }
+    ],
+    "10. Build the Voice tab": [
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324189505
+      }
+    ],
+    "12. Build the Write tab": [
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324503637
+      }
+    ],
+    "14. Verify builds and record results": [
+      {
+        "executionId": "320ed2a2-51db-4ad8-b92e-4fa4803b9c1e",
+        "chatSessionId": "sess_6c01eee3-1d6a-4369-8359-049ee079cdfa",
+        "timestamp": 1796324680348
+      }
+    ]
+  }
+}

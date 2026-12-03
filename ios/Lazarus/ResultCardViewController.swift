@@ -1,5 +1,11 @@
 // The Result_Card for one validated Explain_Response, including the Unknown_Result.
-// Requirements 7.11, 7.12, 7.13, 8.1–8.5, 11.1, 11.3, 11.4, 11.5, 11.6, 14.1, 14.2.
+// Requirements 7.11, 7.12, 8.1–8.5, 11.1, 11.3, 11.4, 11.5, 11.6, 14.1, 14.2;
+// voice-assistant 1.3, 13.1, 13.2, 13.3.
+//
+// This file supersedes spec #1 Requirement 7.13 (no action controls). A present action now gets a
+// "Review Reminder" / "Review Event" control that opens the Confirmation_Card with the
+// Explain_Response as the Action_Source. This file never touches EventKit: nothing is written
+// until the user taps Save in the Confirmation_Card.
 import UIKit
 import LazarusKit
 
@@ -8,16 +14,18 @@ import LazarusKit
 /// 2. the Risk_Banner when `risk` is non-null, above the title (8.3);
 /// 3. the title, with the header accessibility trait;
 /// 4. each `keyPoints` item, then each `sentences` item, in contract order (8.1);
-/// 5. the read-only action summary (7.11) and clarification text (7.12), when present;
+/// 5. the action summary (7.11) and clarification text (7.12), when present, then the
+///    "Review Reminder" / "Review Event" control for a present action (13.1, 13.2);
 /// 6. "Read Aloud", which reads as "Stop Reading" while speech is playing (11.1, 11.3, 11.4);
 /// 7. "Choose Another Photo" when `kind` is `unclear`, which includes the Unknown_Result (8.4, 8.5).
 ///
-/// Actions are text only: there is no save, schedule, or confirm control, and this file uses
-/// no Reminders or Calendar API (7.13). Speech starts only from a tap on "Read Aloud" (11.6)
+/// The review control only presents the Confirmation_Card (13.3); this file uses no Reminders or
+/// Calendar API. Speech starts only from a tap on "Read Aloud" (11.6)
 /// and stops when the card leaves the screen (11.5).
 final class ResultCardViewController: UIViewController {
 
     let response: ExplainResponse
+    private let dependencies: AppDependencies
 
     /// Called when the user taps "Choose Another Photo". The owner returns to the image picker.
     var onChooseAnotherPhoto: (() -> Void)?
@@ -25,10 +33,14 @@ final class ResultCardViewController: UIViewController {
     private let content = ScrollingStackView()
     private let speechReader = SpeechReader()
     private let readAloudButton = UIFactory.makeButton(title: Copy.readAloud, style: .primary)
+    private var reviewButton: WrappingButton?
     private let chooseAnotherPhotoButton = UIFactory.makeButton(title: Copy.chooseAnotherPhoto, style: .primary)
 
-    init(response: ExplainResponse, onChooseAnotherPhoto: (() -> Void)? = nil) {
+    init(response: ExplainResponse,
+         dependencies: AppDependencies,
+         onChooseAnotherPhoto: (() -> Void)? = nil) {
         self.response = response
+        self.dependencies = dependencies
         self.onChooseAnotherPhoto = onChooseAnotherPhoto
         super.init(nibName: nil, bundle: nil)
     }
@@ -92,7 +104,7 @@ final class ResultCardViewController: UIViewController {
             content.addArranged(sentences)
         }
 
-        // Read-only text, no controls (7.11, 7.12, 7.13).
+        // Action text (7.11) and clarification text (7.12), then the review control (13.1, 13.2).
         if let action = response.action {
             content.addArranged(UIFactory.makeLabel(text: ResultPresentation.actionSummary(action),
                                                     style: .body))
@@ -102,17 +114,26 @@ final class ResultCardViewController: UIViewController {
                                                     style: .body))
         }
 
+        if let action = response.action {
+            let title = action.type == .reminder ? Copy.reviewReminder : Copy.reviewEvent
+            let button = UIFactory.makeButton(title: title, style: .primary)
+            button.accessibilityLabel = title
+            button.addTarget(self, action: #selector(reviewTapped), for: .touchUpInside)
+            reviewButton = button
+            content.addArranged(button)
+        }
+
         content.addSpacer(8)
 
         let offersChooseAnotherPhoto = response.kind == .unclear
         if offersChooseAnotherPhoto {
             // Choosing another photo is the main next step for an unclear or Unknown result.
-            chooseAnotherPhotoButton.style = .primary
+            chooseAnotherPhotoButton.style = reviewButton == nil ? .primary : .secondary
             readAloudButton.style = .secondary
             content.addArranged(chooseAnotherPhotoButton)
             content.addArranged(readAloudButton)
         } else {
-            readAloudButton.style = .primary
+            readAloudButton.style = reviewButton == nil ? .primary : .secondary
             content.addArranged(readAloudButton)
         }
     }
@@ -179,6 +200,14 @@ final class ResultCardViewController: UIViewController {
             readAloudButton.layoutIfNeeded()
         }
         readAloudButton.invalidateIntrinsicContentSize()
+    }
+
+    // MARK: - Review Reminder / Review Event (13.3)
+
+    @objc private func reviewTapped() {
+        guard let source = ConfirmationSource(response) else { return }
+        speechReader.stop()
+        ConfirmationCardViewController.present(from: self, source: source, dependencies: dependencies)
     }
 
     // MARK: - Choose Another Photo (8.4, 8.5)

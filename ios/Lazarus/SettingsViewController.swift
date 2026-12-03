@@ -6,14 +6,18 @@
 // UISegmentedControl is not used: its segment titles do not wrap, so long titles would truncate at
 // the largest accessibility text sizes (14.2).
 //
+// The screen is a tab root (voice-assistant Requirement 1.4). It never pushes, pops, or assumes a
+// navigation controller; it works the same bare or wrapped in one.
+//
 // The Judge_Invite_Code is never displayed or logged. The screen only shows whether one is stored.
 import UIKit
 import LazarusKit
 
 final class SettingsViewController: UIViewController, UITextFieldDelegate {
 
-    /// Called after any stored setting changes (mode, Backend_URL, Fixture_Scenario, invite code),
-    /// so the home screen can refresh its "Test data mode" label (12.7).
+    /// Optional. Called after any stored setting changes (mode, Backend_URL, Fixture_Scenario,
+    /// invite code). The owner (for example AppDelegate) may set it; no presenter is required.
+    /// Tabs that show the "Test data mode" label refresh it in `viewWillAppear` (12.7).
     var onSettingsChanged: (() -> Void)?
 
     private let dependencies: AppDependencies

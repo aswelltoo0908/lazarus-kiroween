@@ -33,7 +33,36 @@ public struct FailurePresentation: Equatable {
                                                          offersChooseAgain: true)
 }
 
+/// Which screen a failed request came from. Voice and Write have no image to choose again.
+public enum FailureContext: Equatable {
+    case image
+    case voice
+    case write
+}
+
 public enum ResultPresentation {
+
+    // MARK: - Voice and Write failures (voice-assistant Requirement 9)
+
+    /// Same as `failure(for:hasJudgeCode:)`, adjusted for `context`. For `.voice` and `.write`,
+    /// 413 shows the generic message and "Choose Again" is never offered (9.2). All other outcomes,
+    /// including the `Retry-After` disable for `rate-limited`, match spec #1 Requirement 10 (9.1, 9.5).
+    public static func failure(for outcome: APIOutcome, hasJudgeCode: Bool,
+                               context: FailureContext) -> FailurePresentation? {
+        guard let base = failure(for: outcome, hasJudgeCode: hasJudgeCode) else { return nil }
+        switch context {
+        case .image:
+            return base
+        case .voice, .write:
+            if case .payloadTooLarge = outcome {
+                return FailurePresentation(message: Copy.genericError, offersRetry: false,
+                                           retryDisabledSeconds: nil, offersChooseAgain: false)
+            }
+            return FailurePresentation(message: base.message, offersRetry: base.offersRetry,
+                                       retryDisabledSeconds: base.retryDisabledSeconds,
+                                       offersChooseAgain: false)
+        }
+    }
 
     // MARK: - Risk banner (Requirement 9)
 

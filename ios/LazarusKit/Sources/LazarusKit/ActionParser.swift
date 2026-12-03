@@ -141,6 +141,13 @@ enum ActionParser {
         return internetDateTimeFractional.date(from: s) != nil
     }
 
+    /// The instant for a string that passed `isISO8601WithZone`; nil otherwise. Reuses the same
+    /// formatters, so there is one definition of a valid zone-aware timestamp.
+    static func parseISO8601(_ s: String) -> Date? {
+        guard hasZoneSuffix(s) else { return nil }
+        return internetDateTime.date(from: s) ?? internetDateTimeFractional.date(from: s)
+    }
+
     // MARK: - Private helpers
 
     private static let internetDateTime: ISO8601DateFormatter = {

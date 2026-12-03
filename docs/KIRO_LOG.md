@@ -72,3 +72,26 @@ Incidents:
 Not verified:
 - No signed installation and no on-device run were performed. Sideloadly and the iPhone 6 were not used.
 - Whether the Kiro hooks fired during this session: not recorded.
+
+## 2026-12-03: Voice assistant, writing help, reminders (Kiro spec, session not recorded)
+
+Task: implement the `.kiro/specs/voice-assistant` spec (`requirements.md`, `design.md`, `tasks.md`; spec #2). Kiro orchestrated the spec, and Kiro spec-task-execution sub-agents executed its tasks. No other tool did this work.
+
+Base commit: local `git rev-parse HEAD` was `5fc4d7d4dfcd7de2109319944914458bcdb33e8a`. `ios/` had uncommitted changes at both build host checks: 54 changed paths (13 modified, 41 untracked) in `git status --porcelain ios`. The build host copy has no `.git`. `.kiro/specs/voice-assistant/` is also untracked. The changes were not yet committed when this entry was written.
+
+Changes (from `git status --porcelain` and `.kiro/specs/voice-assistant/tasks.md`):
+- `ios/LazarusKit` additions: `Copy` strings, `ClippedText`, `History`, `AskModels` and `WriteModels`, `AskValidator` and `WriteValidator`, `AskFixtures` and `WriteFixtures`, `MockAPI` ask/write routing, `APIClient` ask/write, `ResultPresentation` voice and write context, `AskService` and `WriteService`, `SavePlan` (draft helpers, `SaveItem` recurrence and days). `ActionParser.swift` also shows as modified.
+- LazarusKit tests: 23 new or extended test files in `Tests/LazarusKitTests`, including 12 property tests (ask totality, ask unknown, ask valid, clarification, clipped text, history, MockAPI routing, reminder fixture, save plan, write request, write totality, write validation).
+- App layer, `ios/Lazarus`: `Info.plist` usage strings, onboarding flag in `AppSettingsStore`, `OnboardingViewController`, tab bar with Visual, Voice, Write and Settings (`AppDelegate`, `TabActivityStopping`), `SpeechListener`, `VoiceViewController`, `EventKitSaving`, `ConfirmationCardViewController`, `SpeechReader` language option, `WriteResultCardView`, `WriteViewController`, review controls in `ResultCardViewController`. `HomeViewController`, `PreviewViewController` and `SettingsViewController` were also modified.
+
+Checks and outcomes:
+- `swift test` in `ios/LazarusKit`: Executed 332 tests, 0 failures. Pass.
+- `./scripts/check-ios12-apis.sh` (API_Scan): `ios12-api-scan: OK (88 file(s))`. Pass.
+- Debug build host check (`./scripts/shanghai-sync-check.sh --ios-dir ios --target Lazarus`): exit 0, `REMOTE_XCODEBUILD_OK (Debug)`. `ios/` dirty: yes, 54 changed paths. One warning: `EventKitSaving.swift:39` has a non-exhaustive switch over `EKAuthorizationStatus` on the iOS 17.5 SDK; `@unknown default` handles it. Pass.
+- Release build host check (`./scripts/shanghai-sync-check.sh --ios-dir ios --target Lazarus --build`): exit 0, `REMOTE_XCODEBUILD_OK (Release)`. `ios/` dirty: yes, 54 changed paths. Pass.
+- Repository hygiene: no signing keys, provisioning profiles, signed builds, `.ipa` files, or real invite codes in tracked or new files; only synthetic demo codes. `.gitignore` has no `*.pem`, `*.key`, `*.cer` or `*.keystore` rules; none of those files are present. Pass.
+
+Not verified:
+- No signed installation (Sideloadly) and no on-device run were performed. No device result is claimed.
+- Microphone, speech recognition, EventKit writes, speaker routing, and Dynamic Type at the largest size are verified only by that user step on the iPhone 6.
+- Whether the Kiro hooks fired during this session: not recorded.

@@ -34,14 +34,21 @@ final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
-    /// Stops anything currently being read, then reads each non-empty string in order.
+    /// Stops anything currently being read, then reads each non-empty string in order
+    /// with an en-US voice.
     func speak(_ utterances: [String]) {
+        speak(utterances, language: "en-US")
+    }
+
+    /// Like `speak(_:)`, using a voice for the BCP-47 `language` tag when the device
+    /// has one, and an en-US voice otherwise (12.6).
+    func speak(_ utterances: [String], language: String) {
         if synthesizer.isSpeaking || synthesizer.isPaused {
             synthesizer.stopSpeaking(at: .immediate)
         }
         currentUtterances = []
 
-        let voice = AVSpeechSynthesisVoice(language: "en-US")
+        let voice = SpeechReader.voice(for: language)
         var queued: [AVSpeechUtterance] = []
         for text in utterances where !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             let utterance = AVSpeechUtterance(string: text)
@@ -89,6 +96,33 @@ final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate {
             self.currentUtterances = []
             self.finish()
         }
+    }
+
+    // MARK: - Voice selection
+
+    /// Voice language identifiers to try, in order, for each Target_Language tag.
+    static func voiceLanguageCandidates(for tag: String) -> [String] {
+        let regional: [String]
+        switch tag {
+        case "es": regional = ["es-ES", "es-MX", "es-US"]
+        case "zh-Hans": regional = ["zh-CN"]
+        case "tl": regional = ["fil-PH"]
+        case "vi": regional = ["vi-VN"]
+        case "ko": regional = ["ko-KR"]
+        case "fr": regional = ["fr-FR", "fr-CA"]
+        default: regional = []
+        }
+        return [tag] + regional + ["en-US"]
+    }
+
+    /// First available voice for the tag's candidates; en-US as the last resort.
+    static func voice(for tag: String) -> AVSpeechSynthesisVoice? {
+        for candidate in voiceLanguageCandidates(for: tag) {
+            if let voice = AVSpeechSynthesisVoice(language: candidate) {
+                return voice
+            }
+        }
+        return nil
     }
 
     // MARK: - Private

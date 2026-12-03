@@ -183,7 +183,7 @@ final class PreviewViewController: UIViewController {
               navigationController.topViewController === self else {
             return
         }
-        let card = ResultCardViewController(response: response) { [weak self] in
+        let card = ResultCardViewController(response: response, dependencies: dependencies) { [weak self] in
             guard let self = self else {
                 return
             }

@@ -1,6 +1,7 @@
 // The home screen: "Choose from Library", "Take Photo", the Privacy_Copy, a "Test data mode" label
-// while Fixture_Mode is active, and the Settings navigation item.
-// Requirements 3.1–3.6, 3.8, 4.1, 4.2, 4.5–4.7, 12.7, 14.1, 14.2.
+// while Fixture_Mode is active. Settings is its own tab (spec #2), so there is no Settings
+// navigation item; the label is refreshed on every appearance.
+// Requirements 3.1–3.6, 3.8, 4.1, 4.2, 4.5–4.7, 12.7, 14.1, 14.2; spec #2 1.3–1.5.
 import UIKit
 import MobileCoreServices
 import LazarusKit
@@ -28,7 +29,6 @@ final class HomeViewController: UIViewController, UIImagePickerControllerDelegat
     /// Image-preparation failure with "Choose Again" (4.5, 4.6). Created on first use.
     private var retryStateView: RetryStateView?
     private let privacyLabel = UIFactory.makeLabel(text: Copy.privacy, style: .footnote, color: Palette.textSecondary)
-    private var settingsItem: UIBarButtonItem?
 
     // MARK: Photo preparation state
 
@@ -60,11 +60,6 @@ final class HomeViewController: UIViewController, UIImagePickerControllerDelegat
         view.backgroundColor = Palette.background
         content.install(in: self)
         buildContent()
-
-        let item = UIBarButtonItem(title: Copy.settings, style: .plain, target: self,
-                                   action: #selector(settingsTapped))
-        navigationItem.rightBarButtonItem = item
-        settingsItem = item
 
         chooseFromLibraryButton.addTarget(self, action: #selector(chooseFromLibraryTapped), for: .touchUpInside)
         takePhotoButton.addTarget(self, action: #selector(takePhotoTapped), for: .touchUpInside)
@@ -140,19 +135,6 @@ final class HomeViewController: UIViewController, UIImagePickerControllerDelegat
     }
 
     // MARK: - Actions
-
-    @objc private func settingsTapped() {
-        guard !isPreparingPhoto, let navigationController = navigationController,
-              navigationController.topViewController === self else {
-            return
-        }
-        clearMessages()
-        let settingsScreen = SettingsViewController(dependencies: dependencies)
-        settingsScreen.onSettingsChanged = { [weak self] in
-            self?.refreshTestDataBadge()
-        }
-        navigationController.pushViewController(settingsScreen, animated: true)
-    }
 
     @objc private func chooseFromLibraryTapped() {
         clearMessages()
@@ -286,7 +268,6 @@ final class HomeViewController: UIViewController, UIImagePickerControllerDelegat
     private func setControlsEnabled(_ enabled: Bool) {
         chooseFromLibraryButton.isEnabled = enabled
         takePhotoButton.isEnabled = enabled
-        settingsItem?.isEnabled = enabled
     }
 
     // MARK: - Messages

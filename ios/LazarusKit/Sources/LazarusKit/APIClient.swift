@@ -90,7 +90,71 @@ public final class APIClient {
         task.resume()
     }
 
+    /// `POST <baseURL>/v1/ask` with `Authorization: Bearer <token>` (6.1, 6.3, 6.5).
+    public func ask(baseURL: URL,
+                    body: AskRequest,
+                    bearerToken: String,
+                    completion: @escaping (APIOutcome) -> Void) {
+        postJSON(url: APIClient.askURL(baseURL: baseURL),
+                 body: body,
+                 bearerToken: bearerToken,
+                 completion: completion)
+    }
+
+    /// `POST <baseURL>/v1/write` with `Authorization: Bearer <token>` (11.1).
+    public func write(baseURL: URL,
+                      body: WriteRequest,
+                      bearerToken: String,
+                      completion: @escaping (APIOutcome) -> Void) {
+        postJSON(url: APIClient.writeURL(baseURL: baseURL),
+                 body: body,
+                 bearerToken: bearerToken,
+                 completion: completion)
+    }
+
+    /// Shared by `ask` and `write`; mirrors `explainImage`.
+    private func postJSON<Body: Encodable>(url: URL,
+                                           body: Body,
+                                           bearerToken: String,
+                                           completion: @escaping (APIOutcome) -> Void) {
+        let bodyData: Data
+        do {
+            bodyData = try JSONEncoder().encode(body)
+        } catch {
+            DispatchQueue.main.async {
+                completion(.genericError)
+            }
+            return
+        }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer " + bearerToken, forHTTPHeaderField: "Authorization")
+        request.timeoutInterval = session.configuration.timeoutIntervalForRequest
+        request.httpBody = bodyData
+
+        let task = session.dataTask(with: request) { data, response, error in
+            let outcome = APIClient.outcome(data: data, response: response, error: error)
+            DispatchQueue.main.async {
+                completion(outcome)
+            }
+        }
+        task.resume()
+    }
+
     // MARK: - URLs
+
+    /// `<baseURL>/v1/ask`.
+    public static func askURL(baseURL: URL) -> URL {
+        return baseURL.appendingPathComponent("v1").appendingPathComponent("ask")
+    }
+
+    /// `<baseURL>/v1/write`.
+    public static func writeURL(baseURL: URL) -> URL {
+        return baseURL.appendingPathComponent("v1").appendingPathComponent("write")
+    }
 
     /// `<baseURL>/v1/health`. `appendingPathComponent` handles a trailing slash on `baseURL`.
     public static func healthURL(baseURL: URL) -> URL {
@@ -131,6 +195,15 @@ public final class APIClient {
                                    locale: "en-US",
                                    clientNow: clientNowString(now, timeZone: timeZone),
                                    timeZone: timeZone.identifier)
+    }
+
+    /// Builds the §6.2 body: `text` clipped to 1,000 UTF-16 code units (6.2), `locale` `"en-US"`,
+    /// `history` as given, `clientNow` and `timeZone` as in `makeExplainRequest`.
+    public static func makeAskRequest(text: String,
+                                      history: [HistoryItem],
+                                      now: Date = Date(),
+                                      timeZone: TimeZone = .current) -> AskRequest {
+        return AskRequest.make(text: text, history: history, now: now, timeZone: timeZone)
     }
 
     /// ISO 8601 with a numeric UTC offset, for example `2026-12-02T21:15:00-05:00` (§3).

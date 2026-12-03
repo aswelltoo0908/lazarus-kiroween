@@ -12,6 +12,7 @@ final class AppSettingsStore {
         static let mode = "lazarus.mode"
         static let backendURL = "lazarus.backendURL"
         static let fixtureScenario = "lazarus.fixtureScenario"
+        static let onboardingDone = "lazarus.onboardingDone"
     }
 
     private let defaults: UserDefaults
@@ -90,6 +91,19 @@ final class AppSettingsStore {
         }
         set {
             defaults.set(newValue.rawValue, forKey: Key.fixtureScenario)
+        }
+    }
+
+    // MARK: - Onboarding_Flag
+
+    /// The Onboarding_Flag (voice-assistant Requirements 1.1, 2.1, 2.5). False until the user taps
+    /// "Get Started" on the Onboarding_Screen. Absent reads as false.
+    var onboardingDone: Bool {
+        get {
+            return defaults.bool(forKey: Key.onboardingDone)
+        }
+        set {
+            defaults.set(newValue, forKey: Key.onboardingDone)
         }
     }
 }

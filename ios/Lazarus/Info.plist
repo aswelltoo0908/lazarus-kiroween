@@ -24,6 +24,18 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Lazarus uses the camera only when you tap Take Photo, to check the photo you take.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Lazarus adds an event to your calendar only when you tap Save on the confirmation card.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Lazarus adds an event to your calendar only when you tap Save on the confirmation card.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Lazarus listens through the microphone only after you tap Talk, so it can hear your question.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Lazarus adds a reminder to your Reminders list only when you tap Save on the confirmation card.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>Lazarus adds a reminder to your Reminders list only when you tap Save on the confirmation card.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>After you tap Talk, the device's speech recognition service may send audio of your speech over the network to turn it into text.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIRequiredDeviceCapabilities</key>
