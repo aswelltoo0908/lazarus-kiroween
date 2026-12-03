@@ -34,3 +34,41 @@ Not verified:
 - The STDIN field names for file hooks and `{{filePath}}` expansion. The scanner handles both and falls back to scanning all of `ios/`.
 - Whether Stop-hook `confirm` prompts appear in the IDE.
 - Any compilation of app code, installation, or device test.
+
+## 2026-12-03: Visual intelligence, screenshot risk guidance (Kiro spec, session not recorded)
+
+Task: implement the `.kiro/specs/visual-intelligence` spec (`requirements.md`, `design.md`, `tasks.md`). Kiro orchestrated the spec, and Kiro spec-task-execution sub-agents executed tasks 1 to 15.
+
+Base commit: local `git rev-parse HEAD` was `ad9b78b8751a694b48882415eb1ac5d11f4b2e4e` for every run. `ios/` was entirely untracked for every run (`git status --porcelain ios/` printed `?? ios/`), so `ios/` had uncommitted changes for each build host check (task 12 runs 1 to 3 and task 15.3). The changes were not yet committed when this entry was written.
+
+Changes:
+- Task 1.2: `.gitignore` gained `ios/build/`, `ios/*.xcodeproj/`, `.build/`, `.swiftpm/`.
+- Task 1.3: `scripts/shanghai-sync-check.sh` rsync gained `--exclude '.build/'` and `--exclude '.swiftpm/'` (lines 51 to 52).
+- Task 1.3: `scripts/check-ios12-apis.sh` line 42, the `find ios` fallback gained `-not -path '*/.build/*' -not -path '*/.swiftpm/*'`.
+- Task 1.3: `scripts/kiro-ios-verify.sh` `fingerprint()` gained the same two filters (line 39).
+- Task 1.3: `.kiro/steering/tech.md` rsync exclusion list now includes `.build/` and `.swiftpm/`.
+- `ios/LazarusKit` (new SwiftPM package). `Sources/LazarusKit`: `Models`, `TextRules`, `UnknownResult`, `ActionParser`, `ResponseValidator`, `APIModels`, `Fixtures`, `MockAPI`, `Copy`, `ResultPresentation`, `APIClient`, `DeviceToken`, `TokenStore`, `AnalysisService`. `Platform`: `ImageDownscaler`, `KeychainTokenStorage`. 14 test files in `Tests/LazarusKitTests`.
+- `ios/project.yml` (new).
+- `ios/Lazarus` app (new): `AppDelegate`, `AppSettingsStore`, `Info.plist`, `LaunchScreen.storyboard`, UI helpers, `RiskBannerView`, `RetryStateView`, `SpeechReader`, `ResultCardViewController`, `SettingsViewController`, `PreviewViewController`, `HomeViewController`.
+- Task 12 fix: `scripts/shanghai-sync-check.sh` line 110 replaced `-derivedDataPath "$DERIVED"` with `OBJROOT="$DERIVED/Build/Intermediates.noindex" SYMROOT="$DERIVED/Build/Products"`, because `xcodebuild` rejects `-derivedDataPath` without `-scheme`. A comment explains this at lines 99 to 100.
+- Task 12 build host change: installed the iOS 17.5 platform on shanghai-mac with `xcodebuild -downloadPlatform iOS` (2026-12-03 05:07:31Z to 06:01:03Z, runtime 21F79, 7.34 GB), because ibtool could not compile `LaunchScreen.storyboard` without it.
+
+Checks and outcomes:
+- Task 1.3: `bash -n` on the three edited scripts. Pass.
+- Task 12, remote Debug build run 1 (`./scripts/shanghai-sync-check.sh --ios-dir ios --target Lazarus`, Xcode 15.4 15F31d, XcodeGen 2.46.0), 2026-12-03T04:51:25Z: exit 64, `xcodebuild: error: The flag -scheme, -testProductsPath, or -xctestrun is required when specifying -derivedDataPath.` Fail (script bug, fixed as above).
+- Task 12, run 2, 2026-12-03T05:05:51Z: exit 65. All 23 Swift files compiled with 0 errors and 0 warnings; the build failed on `LaunchScreen.storyboard: error: iOS 17.5 Platform Not Installed.` Fail (fixed by the platform install).
+- Task 12, run 3, 2026-12-03T06:04:13Z: exit 0, `** BUILD SUCCEEDED **`, `REMOTE_XCODEBUILD_OK (Debug)`. objectVersion 56; LazarusKit linked as static `libLazarusKit.a`; no `.framework` in the app. Pass.
+- Task 15.1, `swift test --scratch-path /tmp/lazarus-151-build` in `ios/LazarusKit` (Swift 6.4.2, 2026-12-03T08:33:09Z to 08:33:36Z): 213 XCTest tests, 0 failures, exit 0. Properties 1, 2 and 3 each passed 1000 cases with the default base seed 5494772256969413425. First run, no reruns. Pass. Earlier checkpoints (tasks 6, 9 and 14) also reported 213 tests, 0 failures.
+- Task 15.2, `./scripts/check-ios12-apis.sh`, 2026-12-03T08:34:55Z: exit 0, `ios12-api-scan: OK (47 file(s))`, zero violations, first run. Pass.
+- Task 15.3, remote Release build (`./scripts/shanghai-sync-check.sh --ios-dir ios --target Lazarus --build`, 2026-12-03T08:53:05Z to 08:53:57Z): exit 0, `** BUILD SUCCEEDED **`, `REMOTE_XCODEBUILD_OK (Release)`, 0 errors, 0 warnings, first run. Binary arm64, minos 12.0, sdk 17.5; LazarusKit statically linked; no `.framework` bundles; the app embeds only Apple's `libswift*.dylib` runtime (deployment target below 12.2); unsigned. Pass.
+- Task 15.4, repository hygiene: `ios/Lazarus.xcodeproj/` and `ios/LazarusKit/.build/` show as ignored; `.swiftpm/` is matched by the `.gitignore` rule; no `.ipa`, provisioning profile, signing key, or signed build is tracked, staged, or pending; every `LAZARUS-JUDGE-` hit is the pattern itself or a synthetic `LAZARUS-JUDGE-TEST-...` code; no secrets found in the pending files. Pass.
+
+Incidents:
+- The local data volume filled up during task 13.6 (about 136 MiB free).
+- iCloud offloaded `.git/HEAD` and `.git/config` for a while.
+- Task 13.7 was retried four times until at least 2 GB was free.
+- The task 13.6 string change ("Selected photo") was tested later, during task 13.7: `ResultPresentationTests` 29 passed.
+
+Not verified:
+- No signed installation and no on-device run were performed. Sideloadly and the iPhone 6 were not used.
+- Whether the Kiro hooks fired during this session: not recorded.

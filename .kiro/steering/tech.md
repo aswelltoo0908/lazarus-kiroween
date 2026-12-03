@@ -12,7 +12,7 @@ inclusion: always
 
 ## Build host
 - `ssh shanghai-mac`: macOS 14.8.9, Xcode 15.4 (15F31d), XcodeGen 2.46.0, `iPhoneOS17.5.sdk`. Verified 2026-12-02.
-- `./scripts/shanghai-sync-check.sh --ios-dir ios [--target Lazarus] [--build]` rsyncs the repo (without `.git/`, `build/`, `*.xcodeproj/`) to `~/LazarusBuild/repo`, runs `xcodegen generate`, then an incremental unsigned `xcodebuild` (Debug; `--build` means Release). Before `ios/` exists it only type-checks `import UIKit` for `arm64-apple-ios12.0`.
+- `./scripts/shanghai-sync-check.sh --ios-dir ios [--target Lazarus] [--build]` rsyncs the repo (without `.git/`, `build/`, `.build/`, `.swiftpm/`, `*.xcodeproj/`) to `~/LazarusBuild/repo`, runs `xcodegen generate`, then an incremental unsigned `xcodebuild` (Debug; `--build` means Release). Before `ios/` exists it only type-checks `import UIKit` for `arm64-apple-ios12.0`.
 - `./scripts/shanghai-build-ipa.sh [--target Lazarus]` runs the Release check, zips `Payload/` into `~/Downloads/<Target>-unsigned.ipa`, and verifies the SHA-256 for Sideloadly.
 - `SHANGHAI_HOST` and `LAZARUS_REPO` override the host and the local repo path.
 - The build host copy has no `.git`. Record the local `git rev-parse HEAD` and whether `ios/` had uncommitted changes with every result.

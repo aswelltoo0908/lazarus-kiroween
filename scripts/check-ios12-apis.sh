@@ -39,7 +39,7 @@ fi
 if [[ ${#FILES[@]} -eq 0 && -d ios ]]; then
   while IFS= read -r f; do
     FILES+=("$f")
-  done < <(find ios -type f -name '*.swift' -not -path '*/build/*' -not -path '*/DerivedData/*' | LC_ALL=C sort)
+  done < <(find ios -type f -name '*.swift' -not -path '*/build/*' -not -path '*/DerivedData/*' -not -path '*/.build/*' -not -path '*/.swiftpm/*' | LC_ALL=C sort)
 fi
 
 if [[ ${#FILES[@]} -eq 0 ]]; then

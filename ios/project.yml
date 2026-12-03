@@ -1,0 +1,71 @@
+# XcodeGen spec for the Lazarus iOS app (Requirement 1).
+# Generate in this directory: `xcodegen generate` (the build host runs it via scripts/shanghai-sync-check.sh).
+# Signing is never configured here; the build scripts pass CODE_SIGNING_ALLOWED=NO for unsigned builds.
+name: Lazarus
+
+options:
+  deploymentTarget:
+    iOS: "12.0"
+  # Xcode 15.4 cannot open objectVersion 77 projects. XcodeGen runs this from the
+  # directory that contains project.yml, which is where Lazarus.xcodeproj is written.
+  postGenCommand: sed -i '' 's/objectVersion = 77;/objectVersion = 56;/' Lazarus.xcodeproj/project.pbxproj
+
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: "12.0"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+
+targets:
+  LazarusKit:
+    type: library.static
+    platform: iOS
+    # Only the shared Foundation subset and the UIKit/ImageIO/Security platform files.
+    # LazarusKit/Package.swift and LazarusKit/Tests are never Xcode sources.
+    sources:
+      - path: LazarusKit/Sources/LazarusKit
+        excludes:
+          - "**/.build/**"
+          - "**/.swiftpm/**"
+          - "**/.gitkeep"
+          - "**/.DS_Store"
+      - path: LazarusKit/Platform
+        excludes:
+          - "**/.build/**"
+          - "**/.swiftpm/**"
+          - "**/.gitkeep"
+          - "**/.DS_Store"
+    settings:
+      base:
+        MACH_O_TYPE: staticlib
+        PRODUCT_NAME: LazarusKit
+        SKIP_INSTALL: "YES"
+        SWIFT_INSTALL_OBJC_HEADER: "NO"
+        IPHONEOS_DEPLOYMENT_TARGET: "12.0"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+
+  Lazarus:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lazarus
+        excludes:
+          - "**/.gitkeep"
+          - "**/.DS_Store"
+    dependencies:
+      # Static library: linked into the app binary, never embedded.
+      - target: LazarusKit
+        link: true
+        embed: false
+    settings:
+      base:
+        PRODUCT_NAME: Lazarus
+        PRODUCT_BUNDLE_IDENTIFIER: com.lazarus.app
+        INFOPLIST_FILE: Lazarus/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "12.0"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"

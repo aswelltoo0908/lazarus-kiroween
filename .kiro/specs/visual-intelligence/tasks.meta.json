@@ -1,0 +1,911 @@
+{
+  "pbtResults": {
+    "5.3 Write the Unknown_Result property test in `Tests/LazarusKitTests/UnknownResultPropertyTests.swift`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796286837941
+    },
+    "5.2 Write the totality property test in `Tests/LazarusKitTests/TotalityPropertyTests.swift`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796286836432
+    },
+    "5.5 Write the valid-response property test in `Tests/LazarusKitTests/ValidResponsePropertyTests.swift`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796286838660
+    }
+  },
+  "executionHistory": {
+    "1.1 Create the Kit_Package skeleton": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106159
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269116960
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269310959
+      }
+    ],
+    "1.2 Update `.gitignore`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106229
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269117932
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269311094
+      }
+    ],
+    "1.3 Make the scripts skip SwiftPM output": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106281
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269118829
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269311196
+      }
+    ],
+    "2.1 Create `Sources/LazarusKit/Models.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106327
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269315213
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269378031
+      }
+    ],
+    "2.2 Create `Sources/LazarusKit/TextRules.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106375
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269381925
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269551087
+      }
+    ],
+    "2.3 Write unit tests for TextRules in `Tests/LazarusKitTests/TextRulesUnitTests.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106424
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269556360
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269851694
+      }
+    ],
+    "2.4 Create `Sources/LazarusKit/UnknownResult.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106472
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269382972
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269552014
+      }
+    ],
+    "3.1 Create `Sources/LazarusKit/ActionParser.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106534
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269557351
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269852292
+      }
+    ],
+    "3.2 Write unit tests for ActionParser in `Tests/LazarusKitTests/ActionParserUnitTests.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106569
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269856464
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796270012657
+      }
+    ],
+    "3.3 Create `Sources/LazarusKit/ResponseValidator.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106607
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269857555
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796270013290
+      }
+    ],
+    "3.4 Write unit tests for the validator in `Tests/LazarusKitTests/ValidatorUnitTests.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106658
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796270017659
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796270282299
+      }
+    ],
+    "4.1 Create `Sources/LazarusKit/APIModels.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106698
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269383817
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269550337
+      }
+    ],
+    "4.2 Create `Sources/LazarusKit/Fixtures.swift` and `Sources/LazarusKit/MockAPI.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106746
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796270018654
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796270283199
+      }
+    ],
+    "4.3 Write fixture tests in `Tests/LazarusKitTests/FixtureTests.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106788
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796270287880
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796271809326
+      }
+    ],
+    "5.1 Create `Tests/LazarusKitTests/SeededRNG.swift` and `Tests/LazarusKitTests/Generators.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106822
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796270289857
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796271809444
+      }
+    ],
+    "5.2 Write the totality property test in `Tests/LazarusKitTests/TotalityPropertyTests.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106867
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796271817066
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272543548
+      }
+    ],
+    "5.3 Write the Unknown_Result property test in `Tests/LazarusKitTests/UnknownResultPropertyTests.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106910
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796271819070
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272545040
+      }
+    ],
+    "5.4 Write the fixed valid-response checks in `Tests/LazarusKitTests/ValidFixtureTests.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106955
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796271820603
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272546557
+      }
+    ],
+    "5.5 Write the valid-response property test in `Tests/LazarusKitTests/ValidResponsePropertyTests.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269106996
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796271822070
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272547914
+      }
+    ],
+    "6. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107029
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273433097
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796278083203
+      }
+    ],
+    "7.1 Create `Sources/LazarusKit/Copy.swift` and `Sources/LazarusKit/ResultPresentation.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107081
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796270290871
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796271810136
+      }
+    ],
+    "7.2 Write unit tests in `Tests/LazarusKitTests/ResultPresentationTests.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107112
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272555949
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272806033
+      }
+    ],
+    "8.1 Create `Sources/LazarusKit/APIClient.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107142
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796270292363
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796271811141
+      }
+    ],
+    "8.2 Write APIClient tests in `Tests/LazarusKitTests/APIClientTests.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107178
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272557514
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272807466
+      }
+    ],
+    "8.3 Create `Sources/LazarusKit/DeviceToken.swift` and `Sources/LazarusKit/TokenStore.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107208
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796270293380
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796271812492
+      }
+    ],
+    "8.4 Write TokenStore tests in `Tests/LazarusKitTests/TokenStoreTests.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107249
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272558377
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272812302
+      }
+    ],
+    "8.5 Create `Sources/LazarusKit/AnalysisService.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107288
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796271822973
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272542071
+      }
+    ],
+    "8.6 Write AnalysisService tests in `Tests/LazarusKitTests/AnalysisServiceTests.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107328
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272821426
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273187207
+      }
+    ],
+    "9. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107362
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273434139
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796278884202
+      }
+    ],
+    "10.1 Create `ios/LazarusKit/Platform/ImageDownscaler.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107397
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272822987
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273188645
+      }
+    ],
+    "10.2 Create `ios/LazarusKit/Platform/KeychainTokenStorage.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107441
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272824414
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273189669
+      }
+    ],
+    "11.1 Create `ios/project.yml`, `ios/Lazarus/Info.plist`, and `ios/Lazarus/LaunchScreen.storyboard`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107479
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272825425
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273191088
+      }
+    ],
+    "11.2 Create `ios/Lazarus/AppDelegate.swift` and `ios/Lazarus/AppSettingsStore.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107519
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273196471
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273416671
+      }
+    ],
+    "11.3 Create Dynamic Type and layout helpers in `ios/Lazarus/UI/`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107556
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273197253
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273417667
+      }
+    ],
+    "12. Checkpoint - First remote Debug build": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107595
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273434994
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796278083279
+      }
+    ],
+    "13.1 Create `ios/Lazarus/RiskBannerView.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107642
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796278083343
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796278885202
+      }
+    ],
+    "13.2 Create `ios/Lazarus/RetryStateView.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107674
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796278083396
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796278886612
+      }
+    ],
+    "13.3 Create `ios/Lazarus/SpeechReader.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107704
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796278083453
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796278888019
+      }
+    ],
+    "13.4 Create `ios/Lazarus/ResultCardViewController.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107736
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796278894319
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796279659367
+      }
+    ],
+    "13.5 Create `ios/Lazarus/SettingsViewController.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107774
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796278894861
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796279660150
+      }
+    ],
+    "13.6 Create `ios/Lazarus/PreviewViewController.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107817
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796279663580
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796280639326
+      }
+    ],
+    "13.7 Create `ios/Lazarus/HomeViewController.swift` and wire it as the root in `AppDelegate.swift`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107893
+      },
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796280734099
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796286736721
+      }
+    ],
+    "14. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107935
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796286762609
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796286857914
+      }
+    ],
+    "15.1 Run `swift test` in `ios/LazarusKit` locally": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269107979
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796286763266
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796286858055
+      }
+    ],
+    "15.2 Run `./scripts/check-ios12-apis.sh`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269108033
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796286862612
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796287947933
+      }
+    ],
+    "15.3 Run the Build_Check: `./scripts/shanghai-sync-check.sh --ios-dir ios --target Lazarus --build`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269108077
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796287951319
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796288072790
+      }
+    ],
+    "15.4 Check repository hygiene": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269108112
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796286874922
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796287948042
+      }
+    ],
+    "15.5 Add a dated entry to `docs/KIRO_LOG.md`": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269108150
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796288084131
+      },
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796288201199
+      }
+    ],
+    "1. Set up the SwiftPM package and repository ignores": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269311259
+      }
+    ],
+    "2. Implement Foundation models and text rules": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796269851782
+      }
+    ],
+    "3. Implement the Action_Parser and Response_Validator": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796270282405
+      }
+    ],
+    "4. Implement API models, fixtures, and the Mock_API": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796271809388
+      }
+    ],
+    "5. Implement the seeded Property_Test_Suite": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272547949
+      }
+    ],
+    "7. Implement fixed user-visible copy and result presentation (Foundation)": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796272806085
+      }
+    ],
+    "8. Implement networking, tokens, and analysis routing (Foundation)": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273187330
+      }
+    ],
+    "10. Implement LazarusKit platform files (excluded from SwiftPM)": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273189737
+      }
+    ],
+    "11. Create the XcodeGen project and app shell": [
+      {
+        "executionId": "dd7a705f-ac29-4a0f-8254-43a6921ac5f0",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796273417732
+      }
+    ],
+    "13. Implement the UIKit screens": [
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796286736799
+      }
+    ],
+    "15. Final verification and logging": [
+      {
+        "executionId": "c5cbe2d5-da32-4cbc-a161-45d81d8133a8",
+        "chatSessionId": "sess_38db1fa9-d9ea-4cbb-a529-b6f67f486dcf",
+        "timestamp": 1796288201267
+      }
+    ]
+  }
+}

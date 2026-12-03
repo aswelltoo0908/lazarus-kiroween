@@ -48,6 +48,8 @@ rsync -az --delete \
   --exclude '.git/' \
   --exclude 'DerivedData/' \
   --exclude 'build/' \
+  --exclude '.build/' \
+  --exclude '.swiftpm/' \
   --exclude '*.xcodeproj/' \
   --exclude '*.ipa' \
   --exclude '*.xcarchive/' \
@@ -94,7 +96,8 @@ PROJ=$(ls -d *.xcodeproj 2>/dev/null | head -n 1 || true)
 
 if [[ -n "$PROJ" ]]; then
   # Multi-target Xcode project (e.g., LazarusKit static lib + Lazarus app):
-  # Always use incremental xcodebuild with shared DerivedData so module dependencies resolve cleanly.
+  # Always use incremental xcodebuild with a shared build dir so module dependencies resolve cleanly.
+  # Xcode 15.4 rejects -derivedDataPath with -target, so pass OBJROOT/SYMROOT instead.
   if [[ -z "$TARGET_NAME" ]]; then
     TARGET_NAME="${PROJ%.xcodeproj}"
   fi
@@ -104,7 +107,7 @@ if [[ -n "$PROJ" ]]; then
   fi
   echo "==> xcodebuild -project $PROJ -target $TARGET_NAME -sdk iphoneos -configuration $CONFIG (arm64, unsigned)"
   xcodebuild -project "$PROJ" -target "$TARGET_NAME" -sdk iphoneos -configuration "$CONFIG" \
-    -derivedDataPath "$DERIVED" \
+    OBJROOT="$DERIVED/Build/Intermediates.noindex" SYMROOT="$DERIVED/Build/Products" \
     ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
     CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
     CONFIGURATION_BUILD_DIR="$WORK/build/${CONFIG}-iphoneos" \

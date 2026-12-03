@@ -36,6 +36,7 @@ done
 
 fingerprint() {
   find ios -type f -not -path '*/build/*' -not -path '*/DerivedData/*' \
+    -not -path '*/.build/*' -not -path '*/.swiftpm/*' \
     -not -path '*.xcodeproj/*' -not -name '.DS_Store' | LC_ALL=C sort |
     while IFS= read -r f; do shasum -a 256 "$f"; done | shasum -a 256 | awk '{print $1}'
 }

@@ -11,3 +11,11 @@ xcuserdata/
 .env
 .env.*
 !.env.example
+
+# iOS (XcodeGen output and local build products)
+ios/build/
+ios/*.xcodeproj/
+
+# SwiftPM (swift test in ios/LazarusKit)
+.build/
+.swiftpm/
