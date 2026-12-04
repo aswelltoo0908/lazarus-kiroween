@@ -15,7 +15,7 @@ import LazarusKit
 ///
 /// `onChooseAgain` owns navigation: it must return to the home screen (for example
 /// `popToViewController(home, animated:)`) and may present the image picker again.
-final class PreviewViewController: UIViewController {
+final class PreviewViewController: UIViewController, UITextFieldDelegate {
 
     private let jpeg: Data
     private let dependencies: AppDependencies
@@ -36,6 +36,7 @@ final class PreviewViewController: UIViewController {
     private let statusRow = UIStackView()
     private let activityIndicator = UIActivityIndicatorView(style: .gray)
     private let checkingLabel = UIFactory.makeLabel(text: Copy.checking, style: .body, color: Palette.textPrimary)
+    private let questionField = UIFactory.makeTextField(placeholder: "Ask a question about this photo (optional)")
     private let sendButton = UIFactory.makeButton(title: Copy.sendForAnalysis, style: .primary)
     private let chooseAgainButton = UIFactory.makeButton(title: Copy.chooseAgain, style: .secondary)
     private var retryStateView: RetryStateView?
@@ -102,8 +103,18 @@ final class PreviewViewController: UIViewController {
         statusRow.isHidden = true
         content.addArranged(statusRow)
 
+        questionField.backgroundColor = Palette.cardSurface
+        questionField.returnKeyType = .done
+        questionField.delegate = self
+        content.addArranged(questionField)
+
         content.addArranged(sendButton)
         content.addArranged(chooseAgainButton)
+    }
+
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        return true
     }
 
     /// The image is as tall as its aspect ratio needs at full width, capped at 45% of the
@@ -153,13 +164,18 @@ final class PreviewViewController: UIViewController {
             self.handle(result)
         }
 
+        questionField.resignFirstResponder()
         let mode = settings.mode
         let scenario = settings.fixtureScenario
         let baseURL = settings.backendURL
         if isRetry {
             analysisService.retry(mode: mode, scenario: scenario, baseURL: baseURL, completion: completion)
         } else {
-            analysisService.analyze(mode: mode, scenario: scenario, baseURL: baseURL, completion: completion)
+            analysisService.analyze(mode: mode,
+                                    scenario: scenario,
+                                    baseURL: baseURL,
+                                    question: questionField.text,
+                                    completion: completion)
         }
     }
 

@@ -101,3 +101,21 @@ Task: rewrite `README.md` (live judge portal, three capabilities, backend, verif
 Base commit: `5c93b4b`; `ios/` had uncommitted changes (the Settings button).
 Checks: `swift test` in `ios/LazarusKit`: 332 tests, 0 failures. `check-ios12-apis.sh`: OK (88 files). Debug build host check: `REMOTE_XCODEBUILD_OK (Debug)`. README contains no forbidden Apple/Siri names.
 Not verified: the new button was not run on a device or in the simulator; no UI test covers it.
+
+## 2026-12-04: V6 Omnibar iOS hub, mascot, and cloud-brain-prompts spec (Kiro IDE, session sess_e7cbc8df)
+Task: verify, document, and push the uncommitted V6 iOS work and the `cloud-brain-prompts` spec. This session did not write the iOS code or the spec; it ran the checks, updated `README.md` and this log, and made the commit.
+Base commit: `cb95a74` (local `main` equal to `origin/main`). `ios/` had uncommitted changes: 8 modified and 9 new files.
+Changes:
+- `ios/Lazarus`: new `AssistantHubViewController` (Ask tab, V6 Unified Multimodal Omnibar), `MascotCompanionView` (idle, working, done), and `SplashIntroView`. `AppDelegate` now has the tabs Ask, Visual, Write, Settings, uses the official cloud endpoint in live mode on first launch, and handles a `lazarus://` URL scheme. `ConfirmationCardViewController` gained an `onSaved` callback after EventKit saves. Also changed: `PreviewViewController` (optional photo question), `ResultCardViewController`, `UI/Palette` (warm white and amber), `Info.plist` (photo library usage string, URL scheme), and 5 synthetic sample photos in `Resources/`.
+- `ios/LazarusKit`: new `TurnService` (`/v1/turn` request builder, parser, fixture mode). `APIClient` gained `turn` and an optional `question` for explain-image; `AnalysisService` passes the question through and resends it on Retry.
+- `.kiro/specs/cloud-brain-prompts/`. Its `backend/src/prompts.ts` edit is not in this commit: a fast-forward to `cb95a74` at 15:06 EST, run outside this session, replaced the uncommitted file with the `origin/main` version. A byte-exact copy (blob `88d7d98`) is kept outside the repository.
+- `backend/dist/fixtures/mascot_*`: build copies of `backend/eval/fixtures/mascot_*`.
+Checks:
+- `./scripts/check-ios12-apis.sh`: `ios12-api-scan: OK (92 file(s))`, exit 0. Pass.
+- `(cd ios/LazarusKit && swift test)` (Swift 6.4.2, 21:03:43Z to 21:15:23Z): 332 tests, 0 failures, exit 0. Pass. No test covers `TurnService` yet.
+- XcodeGen on a skeleton copy of `ios/`: the 4 new Swift files are in Sources and the 5 JPEGs in Resources, objectVersion 56. `project.yml` needed no change. Pass.
+- Local type-check, not a build: `swiftc -typecheck` for `arm64-apple-ios12.0` with the local iPhoneOS 27.2 SDK, LazarusKit plus all 25 app Swift files: 0 errors, one known warning (`EventKitSaving.swift:39`, non-exhaustive switch). Pass.
+- Staged files: no `.env`, `node_modules`, `.ipa`, provisioning profile, signing key, or judge invite code. Pass.
+Not verified: a build-host build with Xcode 15.4 of this revision, signed installation, and any on-device run (EventKit saves, microphone, speech, live `/v1/turn` calls). `/v1/turn` is not yet in `docs/api-contract.md`.
+Open review findings: `lazarus://voice` starts dictation without a tap in the app; `makeExplainRequest` clips `question` to 1,000 characters, but the contract and backend allow 300; the hub uses 27 fixed-size fonts instead of Dynamic Type.
+Incident: the repository lives in iCloud-synced Documents. With the disk nearly full, iCloud evicted working files and most of `.git`, and git failed from about 15:14 to 16:00 EST until the files downloaded again.

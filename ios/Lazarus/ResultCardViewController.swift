@@ -77,7 +77,8 @@ final class ResultCardViewController: UIViewController {
             content.addArranged(makeTestDataBadge())
         }
 
-        if let risk = response.risk {
+        if let risk = response.risk,
+           (response.kind == .message || risk.level == .high || risk.level == .medium || risk.level == .unknown) {
             content.addArranged(RiskBannerView(risk: risk))
         }
 

@@ -112,6 +112,28 @@ public final class APIClient {
                  completion: completion)
     }
 
+    /// `POST <baseURL>/v1/turn` with `Authorization: Bearer <token>` (V6 Omnibar unified turn).
+    public func turn(baseURL: URL,
+                     bodyData: Data,
+                     bearerToken: String,
+                     completion: @escaping (APIOutcome) -> Void) {
+        var request = URLRequest(url: APIClient.turnURL(baseURL: baseURL))
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("Bearer " + bearerToken, forHTTPHeaderField: "Authorization")
+        request.timeoutInterval = session.configuration.timeoutIntervalForRequest
+        request.httpBody = bodyData
+
+        let task = session.dataTask(with: request) { data, response, error in
+            let outcome = APIClient.outcome(data: data, response: response, error: error)
+            DispatchQueue.main.async {
+                completion(outcome)
+            }
+        }
+        task.resume()
+    }
+
     /// Shared by `ask` and `write`; mirrors `explainImage`.
     private func postJSON<Body: Encodable>(url: URL,
                                            body: Body,
@@ -156,6 +178,11 @@ public final class APIClient {
         return baseURL.appendingPathComponent("v1").appendingPathComponent("write")
     }
 
+    /// `<baseURL>/v1/turn`.
+    public static func turnURL(baseURL: URL) -> URL {
+        return baseURL.appendingPathComponent("v1").appendingPathComponent("turn")
+    }
+
     /// `<baseURL>/v1/health`. `appendingPathComponent` handles a trailing slash on `baseURL`.
     public static func healthURL(baseURL: URL) -> URL {
         return baseURL.appendingPathComponent("v1").appendingPathComponent("health")
@@ -185,13 +212,22 @@ public final class APIClient {
 
     // MARK: - Request body
 
-    /// Builds the §6.3 body: standard base64 without a `data:` prefix (5.2), `question` nil and
-    /// `locale` `"en-US"` (5.3), `clientNow` with a numeric offset and the IANA `timeZone` (5.4).
+    /// Builds the §6.3 body: standard base64 without a `data:` prefix (5.2), optional trimmed
+    /// `question` (nil when absent or blank) and `locale` `"en-US"` (5.3), `clientNow` with a
+    /// numeric offset and the IANA `timeZone` (5.4).
     public static func makeExplainRequest(jpeg: Data,
+                                          question: String? = nil,
                                           now: Date = Date(),
                                           timeZone: TimeZone = .current) -> ExplainImageRequest {
+        let trimmed = question?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanQuestion: String?
+        if let q = trimmed, !q.isEmpty {
+            cleanQuestion = ClippedText.clip(q, limit: 1000)
+        } else {
+            cleanQuestion = nil
+        }
         return ExplainImageRequest(imageBase64: jpeg.base64EncodedString(),
-                                   question: nil,
+                                   question: cleanQuestion,
                                    locale: "en-US",
                                    clientNow: clientNowString(now, timeZone: timeZone),
                                    timeZone: timeZone.identifier)

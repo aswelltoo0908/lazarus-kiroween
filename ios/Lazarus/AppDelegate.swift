@@ -1,15 +1,16 @@
 // App entry point. AppDelegate owns the window; there is no scene support (iOS 12.0 target).
-// On launch it makes sure a Device_Token exists in the Keychain (visual-intelligence 2.1, 2.2)
-// and builds the shared dependencies that screens receive by injection.
+// Bootstraps Device_Token in Keychain, defaults first-run devices to the live V6 cloud endpoint,
+// plays the Mascot Splash intro, and mounts the V6 Unified Omnibar Hub as Tab 0.
 import UIKit
 import LazarusKit
 
-/// The shared app dependencies, built once at launch and passed to each screen's initializer.
+/// Shared app dependencies built once at launch and passed to each screen.
 final class AppDependencies {
     let settings: AppSettingsStore
     let tokenStore: TokenStore
     let apiClient: APIClient
     let analysisService: AnalysisService
+    let turnService: TurnService
     let eventKitSaver: EventKitSaving
 
     init(settings: AppSettingsStore = AppSettingsStore(),
@@ -21,6 +22,7 @@ final class AppDependencies {
         self.tokenStore = tokenStore
         self.apiClient = apiClient
         self.analysisService = AnalysisService(apiClient: apiClient, tokenStore: tokenStore)
+        self.turnService = TurnService(apiClient: apiClient, tokenStore: tokenStore)
     }
 }
 
@@ -29,19 +31,26 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
 
-    /// Set in `application(_:didFinishLaunchingWithOptions:)`.
+    private static let defaultCloudEndpoint = "https://iyjuqlx2pmu3kfgnpguupgfuhi0auvkk.lambda-url.us-east-2.on.aws"
+    private static let defaultCloudBootstrapKey = "lazarus.v6DefaultCloudBootstrapped"
+
     private(set) var dependencies: AppDependencies?
+    private weak var hubController: AssistantHubViewController?
+    private weak var mainTabBar: UITabBarController?
 
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        configureGlobalAppearance()
+
         let dependencies = AppDependencies()
-        // Creates and stores a Device_Token if none is stored, else reuses it (2.1, 2.2).
         dependencies.tokenStore.ensureDeviceToken()
+        bootstrapLiveCloudIfNeeded(settings: dependencies.settings)
         self.dependencies = dependencies
 
         let window = UIWindow(frame: UIScreen.main.bounds)
-        window.backgroundColor = Palette.background
-        // Onboarding_Flag absent or false shows the Onboarding_Screen first (1.1, 1.3).
+        window.backgroundColor = Palette.rgb(0xFAF7F0)
+        window.tintColor = Palette.primaryButtonBackground
+
         if dependencies.settings.onboardingDone {
             window.rootViewController = makeTabBarController(dependencies: dependencies)
         } else {
@@ -50,11 +59,49 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
                 onGetStarted: { [weak self] in self?.showTabBar() })
         }
         window.makeKeyAndVisible()
+        SplashIntroView.play(over: window)
         self.window = window
         return true
     }
 
-    /// Swaps the root to the tab bar with Visual selected (1.4).
+    func application(_ app: UIApplication,
+                     open url: URL,
+                     options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {
+        guard url.scheme?.lowercased() == "lazarus" else { return false }
+        if dependencies?.settings.onboardingDone == false {
+            dependencies?.settings.onboardingDone = true
+            showTabBar()
+        }
+        mainTabBar?.selectedIndex = 0
+        let host = url.host?.lowercased() ?? "ask"
+        hubController?.activateFromShortcut(startVoice: host == "voice")
+        return true
+    }
+
+    private func bootstrapLiveCloudIfNeeded(settings: AppSettingsStore) {
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: AppDelegate.defaultCloudBootstrapKey) else { return }
+        defaults.set(true, forKey: AppDelegate.defaultCloudBootstrapKey)
+        if settings.backendURL == nil {
+            _ = settings.saveBackendURL(AppDelegate.defaultCloudEndpoint)
+            _ = settings.setMode(.live)
+        }
+        settings.onboardingDone = true
+    }
+
+    private func configureGlobalAppearance() {
+        UINavigationBar.appearance().barTintColor = Palette.cardSurface
+        UINavigationBar.appearance().tintColor = Palette.primaryButtonBackground
+        UINavigationBar.appearance().isTranslucent = false
+        UINavigationBar.appearance().titleTextAttributes = [
+            NSAttributedString.Key.foregroundColor: Palette.textPrimary
+        ]
+
+        UITabBar.appearance().barTintColor = Palette.cardSurface
+        UITabBar.appearance().tintColor = Palette.primaryButtonBackground
+        UITabBar.appearance().isTranslucent = false
+    }
+
     private func showTabBar() {
         guard let window = window, let dependencies = dependencies else { return }
         let tabBar = makeTabBarController(dependencies: dependencies)
@@ -67,47 +114,57 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         tabBar.selectedIndex = 0
         tabBar.delegate = tabSwitchHandler
         tabSwitchHandler.selected = tabBar.selectedViewController
+        self.mainTabBar = tabBar
         return tabBar
     }
 
     private let tabSwitchHandler = TabSwitchHandler()
 
-    /// Tabs in order: Visual, Voice, Write, Settings (1.2).
+    /// Tabs in order: Ask (V6 Unified Omnibar), Visual, Write, Settings.
     private func makeTabs(dependencies: AppDependencies) -> [UIViewController] {
         var tabs: [UIViewController] = []
-        tabs.append(makeTab(UINavigationController(
-            rootViewController: HomeViewController(dependencies: dependencies)), title: Copy.tabVisual))
-        let askService = AskService(apiClient: dependencies.apiClient, tokenStore: dependencies.tokenStore)
-        tabs.append(makeTab(UINavigationController(
-            rootViewController: VoiceViewController(dependencies: dependencies,
-                                                    askService: askService,
-                                                    speechListener: SpeechListener())),
-            title: Copy.tabVoice))
+
+        let hub = AssistantHubViewController(dependencies: dependencies,
+                                             turnService: dependencies.turnService)
+        self.hubController = hub
+        tabs.append(makeTab(UINavigationController(rootViewController: hub), title: Copy.ask))
+
+        let home = HomeViewController(dependencies: dependencies)
+        tabs.append(makeTab(UINavigationController(rootViewController: home), title: "Visual"))
+
         let writeService = WriteService(apiClient: dependencies.apiClient, tokenStore: dependencies.tokenStore)
-        tabs.append(makeTab(UINavigationController(
-            rootViewController: WriteViewController(dependencies: dependencies, writeService: writeService)),
-            title: Copy.tabWrite))
-        tabs.append(makeTab(UINavigationController(
-            rootViewController: SettingsViewController(dependencies: dependencies)), title: Copy.settings))
+        let write = WriteViewController(dependencies: dependencies, writeService: writeService)
+        tabs.append(makeTab(write, title: "Write"))
+
+        let settings = SettingsViewController(dependencies: dependencies)
+        tabs.append(makeTab(settings, title: Copy.settings))
+
         return tabs
     }
 
-    /// Text-only tab item: no image, so titles scale with Dynamic Type.
     private func makeTab(_ controller: UIViewController, title: String) -> UIViewController {
         controller.tabBarItem = UITabBarItem(title: title, image: nil, selectedImage: nil)
-        controller.tabBarItem.accessibilityLabel = title
         return controller
     }
 }
 
-/// Stops the previously selected tab's activity when the selection changes (1.6).
-final class TabSwitchHandler: NSObject, UITabBarControllerDelegate {
-    var selected: UIViewController?
+private final class TabSwitchHandler: NSObject, UITabBarControllerDelegate {
+    weak var selected: UIViewController?
 
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
         if let previous = selected, previous !== viewController {
-            previous.tabActivityStopper?.stopActivity()
+            stopActivity(in: previous)
         }
         selected = viewController
+    }
+
+    private func stopActivity(in controller: UIViewController) {
+        if let nav = controller as? UINavigationController {
+            for child in nav.viewControllers {
+                (child as? TabActivityStopping)?.stopActivity()
+            }
+        } else {
+            (controller as? TabActivityStopping)?.stopActivity()
+        }
     }
 }

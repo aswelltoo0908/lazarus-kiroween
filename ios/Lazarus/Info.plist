@@ -24,6 +24,19 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Lazarus uses the camera only when you tap Take Photo, to check the photo you take.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Lazarus accesses your photos or latest screenshot only when you tap to attach one, and uploads nothing until you tap Send.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.lazarus.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>lazarus</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Lazarus adds an event to your calendar only when you tap Save on the confirmation card.</string>
 	<key>NSCalendarsUsageDescription</key>

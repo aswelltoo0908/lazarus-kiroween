@@ -44,6 +44,8 @@ public final class AnalysisService {
 
     /// The current Upload_JPEG. Retry resends exactly these bytes (10.3).
     public private(set) var uploadJPEG: Data?
+    /// Optional question attached to the current Upload_JPEG.
+    public private(set) var lastQuestion: String?
 
     public init(apiClient: APIClient,
                 tokenStore: TokenStore,
@@ -63,6 +65,7 @@ public final class AnalysisService {
     /// Drops the stored Upload_JPEG, for example on "Choose Again" or picker cancel (3.5).
     public func clear() {
         uploadJPEG = nil
+        lastQuestion = nil
     }
 
     /// Whether Token_Store holds a Judge_Invite_Code; selects the 401 message (10.8, 10.9).
@@ -84,6 +87,7 @@ public final class AnalysisService {
     public func analyze(mode: AppMode,
                         scenario: FixtureScenario,
                         baseURL: URL?,
+                        question: String? = nil,
                         completion: @escaping (AnalysisResult) -> Void) {
         guard let jpeg = uploadJPEG else {
             DispatchQueue.main.async {
@@ -91,9 +95,10 @@ public final class AnalysisService {
             }
             return
         }
+        lastQuestion = question
 
         if mode == .live, let url = baseURL {
-            runLive(jpeg: jpeg, baseURL: url, completion: completion)
+            runLive(jpeg: jpeg, question: question, baseURL: url, completion: completion)
         } else {
             runFixture(scenario: scenario, completion: completion)
         }
@@ -105,7 +110,7 @@ public final class AnalysisService {
                       scenario: FixtureScenario,
                       baseURL: URL?,
                       completion: @escaping (AnalysisResult) -> Void) {
-        analyze(mode: mode, scenario: scenario, baseURL: baseURL, completion: completion)
+        analyze(mode: mode, scenario: scenario, baseURL: baseURL, question: lastQuestion, completion: completion)
     }
 
     // MARK: - Routing
@@ -120,9 +125,10 @@ public final class AnalysisService {
     }
 
     private func runLive(jpeg: Data,
+                         question: String?,
                          baseURL: URL,
                          completion: @escaping (AnalysisResult) -> Void) {
-        let body = APIClient.makeExplainRequest(jpeg: jpeg)
+        let body = APIClient.makeExplainRequest(jpeg: jpeg, question: question)
         let validator = self.validator
         // APIClient already delivers on the main queue (5.6).
         apiClient.explainImage(baseURL: baseURL,

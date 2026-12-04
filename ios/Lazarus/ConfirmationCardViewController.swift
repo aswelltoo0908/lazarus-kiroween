@@ -43,6 +43,9 @@ final class ConfirmationCardViewController: UIViewController, UITextFieldDelegat
     private let now: () -> Date
     private let calendar: Calendar
 
+    /// Invoked once when every item in the save plan has been committed to EventKit.
+    var onSaved: (() -> Void)?
+
     // MARK: - State
 
     private var draft: ActionDraft
@@ -122,8 +125,10 @@ final class ConfirmationCardViewController: UIViewController, UITextFieldDelegat
 
     static func present(from presenter: UIViewController,
                         source: ConfirmationSource,
-                        dependencies: AppDependencies) {
+                        dependencies: AppDependencies,
+                        onSaved: (() -> Void)? = nil) {
         let card = ConfirmationCardViewController(source: source, dependencies: dependencies)
+        card.onSaved = onSaved
         presenter.present(card.wrappedInNavigationController(), animated: true, completion: nil)
     }
 
@@ -614,6 +619,7 @@ final class ConfirmationCardViewController: UIViewController, UITextFieldDelegat
                 statusMessage = nil
                 refresh()
                 announce(Copy.saved)
+                onSaved?()
                 return
             }
             let failedTimes: [String] = plan.indices.filter { !written[$0] }.compactMap { plan[$0].hhmm }
