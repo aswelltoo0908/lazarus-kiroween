@@ -1,12 +1,12 @@
 {
   "name": "lazarus-backend",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Lazarus AWS Lambda (Node.js + TypeScript) backend & /demo web app for Kiroween 2026",
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
-    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').cpSync('eval/fixtures','dist/fixtures',{recursive:true})\"",
-    "dev": "PROVIDER_MODE=mock STORAGE_MODE=memory node dist/local-server.js",
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.cpSync('eval/fixtures','dist/fixtures',{recursive:true}); fs.cpSync('assets/mascot','dist/assets/mascot',{recursive:true}); fs.copyFileSync('web/demo-client.js','dist/demo-client.js')\"",
+    "dev": "node dist/local-server.js",
     "start": "node dist/local-server.js",
     "test": "node --test tests/*.test.js",
     "eval": "node eval/run-eval.js"

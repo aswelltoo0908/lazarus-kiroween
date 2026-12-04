@@ -37,7 +37,7 @@ export function parseConfigFromEnv(env: Record<string, string | undefined> = pro
     tableName: env.DYNAMODB_TABLE || "lazarus-quotas",
     awsRegion: env.AWS_REGION || "us-east-1",
     ipHashSalt: env.IP_HASH_SALT || "lazarus-default-salt",
-    buildSha: env.BUILD_SHA || "47ff508",
+    buildSha: env.BUILD_SHA || "local-omnibar-v6-merged",
     standardDailyLimit: Number(env.STANDARD_DAILY_LIMIT || 50),
     maxNewDevicesPerIpPerDay: Number(env.MAX_NEW_DEVICES_PER_IP_PER_DAY || 5),
     judgeDailyLimit: Number(env.JUDGE_DAILY_LIMIT || 1000),

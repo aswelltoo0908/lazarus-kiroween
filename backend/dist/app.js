@@ -1,3 +1,4 @@
+import { nextContext, readTurn, TEXT_TURN_SYSTEM, VISION_TURN_SYSTEM, turnPrompt, validateTurn } from "./turn.js";
 import crypto from "node:crypto";
 import { MAX_BODY_BYTES, MAX_HISTORY_TURNS, VALID_TONES, VALID_WRITE_OPS, decodeAndValidateJpegBase64, detectPromptInjection, isValidClientNow, isValidTimeZone, safeAskFallback, safeExplainImageFallback, validateAskPayload, validateExplainImagePayload, validateWritePayload } from "./schema.js";
 import { buildAskPrompts, buildExplainImagePrompts, buildWritePrompts } from "./prompts.js";
@@ -50,7 +51,7 @@ async function runWithRetry(signal, callFn, validateFn, fallbackFn, onUpstreamSt
                 return { ok: false, status: 504, code: "timeout", message: "The request timed out. Please try again.", retryable: true };
             }
             if (err instanceof UpstreamUnavailableError) {
-                return { ok: false, status: 503, code: "upstream-unavailable", message: err.message, retryable: true };
+                return { ok: false, status: 503, code: "upstream-unavailable", message: err.message, retryable: err.retryable };
             }
             return {
                 ok: false,
@@ -145,7 +146,7 @@ export function createApp(options = {}) {
             logMetadata(logger, { requestId, endpoint: "/demo", status: 200, latencyMs: Date.now() - startMs });
             return htmlResponse(200, renderDemoHtml());
         }
-        if (normalizedMethod !== "POST" || !["/v1/ask", "/v1/explain-image", "/v1/write"].includes(normalizedPath)) {
+        if (normalizedMethod !== "POST" || !["/v1/ask", "/v1/explain-image", "/v1/write", "/v1/turn"].includes(normalizedPath)) {
             return errorResponse(404, requestId, "invalid-request", "That endpoint does not exist.", false);
         }
         if (Buffer.byteLength(bodyText, "utf8") > MAX_BODY_BYTES) {
@@ -172,17 +173,19 @@ export function createApp(options = {}) {
         // If provider probe reports unavailable, fail fast with 503 per contract §6.1
         if (typeof prov.isAvailable === "function") {
             let available = false;
+            let failure = new UpstreamUnavailableError();
             try {
                 available = await prov.isAvailable(signal);
             }
-            catch {
-                available = false;
+            catch (err) {
+                if (err instanceof UpstreamUnavailableError)
+                    failure = err;
             }
             signal.throwIfAborted();
             if (!available) {
                 markUpstreamStatus(false);
                 logMetadata(logger, { requestId, endpoint: normalizedPath, status: 503, tokenTier: tokenInfo.tier, errorCode: "upstream-unavailable", latencyMs: Date.now() - startMs });
-                return errorResponse(503, requestId, "upstream-unavailable", "The AI service is temporarily unavailable. Please try again.", true);
+                return errorResponse(503, requestId, failure.code, failure.message, normalizedPath === "/v1/turn" ? failure.retryable : true);
             }
         }
         let body;
@@ -198,6 +201,30 @@ export function createApp(options = {}) {
         }
         if (body.locale !== "en-US") {
             return errorResponse(400, requestId, "unsupported-locale", "Only en-US is supported right now.", false);
+        }
+        if (normalizedPath === "/v1/turn") {
+            const checked = readTurn(body);
+            if (!checked.ok)
+                return errorResponse(400, requestId, "invalid-request", checked.error);
+            const input = checked.value;
+            const image = input.imageBase64 ? decodeAndValidateJpegBase64(input.imageBase64) : null;
+            if (image && !image.ok)
+                return errorResponse(image.status, requestId, image.code, image.error);
+            const prompt = turnPrompt(input);
+            const context = { signal, task: "turn", turn: input, question: input.text, clientNow: input.clientNow, timeZone: input.timeZone };
+            const outcome = await runWithRetry(signal, (_attempt, error) => {
+                const request = error ? prompt + "\nReturn the specified JSON. Validation error: " + error : prompt;
+                return image ? prov.completeVision(VISION_TURN_SYSTEM, request, image.bytes, context) :
+                    prov.completeText(TEXT_TURN_SYSTEM, request, context);
+            }, raw => validateTurn(raw, Boolean(image), source === "live" && detectPromptInjection(input.text), input.timeZone, input), null, markUpstreamStatus);
+            if (!outcome.ok) {
+                logMetadata(logger, { requestId, endpoint: normalizedPath, status: outcome.status, errorCode: outcome.code, latencyMs: Date.now() - startMs });
+                return errorResponse(outcome.status, requestId, outcome.code, outcome.code === "generation-failed" ?
+                    "Could not complete this request. Please try again." : outcome.message, outcome.retryable);
+            }
+            const { kind, reply } = outcome.value.turn;
+            logMetadata(logger, { requestId, endpoint: normalizedPath, status: 200, retried: outcome.retried, latencyMs: Date.now() - startMs });
+            return jsonResponse(200, { requestId, source, kind, reply, context: nextContext(input, outcome.value) });
         }
         if (normalizedPath === "/v1/ask") {
             if (typeof body.text !== "string" || body.text.trim().length < 1 || body.text.length > 1000) {
@@ -224,7 +251,7 @@ export function createApp(options = {}) {
             const outcome = await runWithRetry(signal, (attempt, err) => prov.completeText(systemPrompt, attempt === 1 ? userPrompt : `${userPrompt}\nPrevious output failed validation (${err}). Return ONLY valid JSON.`, { signal, task: "ask", text: body.text, clientNow: body.clientNow, timeZone: body.timeZone, locale: "en-US" }), validateAskPayload, safeAskFallback, markUpstreamStatus);
             if (!outcome.ok) {
                 logMetadata(logger, { requestId, endpoint: "/v1/ask", status: outcome.status, tokenTier: tokenInfo.tier, errorCode: outcome.code, latencyMs: Date.now() - startMs });
-                return errorResponse(outcome.status, requestId, outcome.code, outcome.message, outcome.retryable);
+                return errorResponse(outcome.status, requestId, outcome.code, outcome.message, outcome.status === 503 || outcome.retryable);
             }
             logMetadata(logger, { requestId, endpoint: "/v1/ask", status: 200, tokenTier: tokenInfo.tier, retried: outcome.retried, fallback: outcome.fallbackUsed, latencyMs: Date.now() - startMs });
             return jsonResponse(200, { requestId, source, ...outcome.value });
@@ -251,7 +278,7 @@ export function createApp(options = {}) {
             const outcome = await runWithRetry(signal, (attempt, err) => prov.completeVision(systemPrompt, attempt === 1 ? userPrompt : `${userPrompt}\nPrevious output failed validation (${err}). Return ONLY valid JSON.`, imgCheck.bytes, { signal, task: "explain-image", question, clientNow: body.clientNow, timeZone: body.timeZone, locale: "en-US" }), (rawText) => validateExplainImagePayload(rawText, forceHighInjection), safeExplainImageFallback, markUpstreamStatus);
             if (!outcome.ok) {
                 logMetadata(logger, { requestId, endpoint: "/v1/explain-image", status: outcome.status, tokenTier: tokenInfo.tier, errorCode: outcome.code, latencyMs: Date.now() - startMs });
-                return errorResponse(outcome.status, requestId, outcome.code, outcome.message, outcome.retryable);
+                return errorResponse(outcome.status, requestId, outcome.code, outcome.message, outcome.status === 503 || outcome.retryable);
             }
             logMetadata(logger, { requestId, endpoint: "/v1/explain-image", status: 200, tokenTier: tokenInfo.tier, retried: outcome.retried, fallback: outcome.fallbackUsed, latencyMs: Date.now() - startMs });
             return jsonResponse(200, { requestId, source, ...outcome.value });
@@ -278,7 +305,7 @@ export function createApp(options = {}) {
         const outcome = await runWithRetry(signal, (attempt, err) => prov.completeText(systemPrompt, attempt === 1 ? userPrompt : `${userPrompt}\nPrevious output failed validation (${err}). Return ONLY valid JSON.`, { signal, task: "write", text: body.text, op: body.op, tone, target }), validateWritePayload, null, markUpstreamStatus);
         if (!outcome.ok) {
             logMetadata(logger, { requestId, endpoint: "/v1/write", status: outcome.status, tokenTier: tokenInfo.tier, errorCode: outcome.code, latencyMs: Date.now() - startMs });
-            return errorResponse(outcome.status, requestId, outcome.code, outcome.message, outcome.retryable);
+            return errorResponse(outcome.status, requestId, outcome.code, outcome.message, outcome.status === 503 || outcome.retryable);
         }
         logMetadata(logger, { requestId, endpoint: "/v1/write", status: 200, tokenTier: tokenInfo.tier, retried: outcome.retried, latencyMs: Date.now() - startMs });
         return jsonResponse(200, { requestId, source, ...outcome.value });

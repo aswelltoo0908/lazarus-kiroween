@@ -1,59 +1,64 @@
-# Lazarus Backend & `/demo` 上手与部署指南（v1.1，已对齐正式契约）
+# Ask Lazarus V6 融合版后端
 
-这套 `backend/` 严格对齐仓库里的 `docs/api-contract.md`（v1 locked），统一使用 `.js`（ESM）作为构建输出，支持本地零依赖 Mock 试玩、标准 `npm run build` TypeScript 编译和 AWS Lambda + Bedrock 线上部署。
+## 本地启动
 
----
+使用 Node.js 22 或 24。在 `backend/` 下执行以下命令。源码包中也附有编译好的 `dist/`，可直接用 `npm run dev` 体验离线样例。
 
-## 一、放进仓库 & 本地验收（2 分钟）
+~~~sh
+npm ci
+npm run build
+npm test
+npm run eval
+npm run dev
+~~~
 
-1. 解压压缩包，把 `backend/` 放入仓库根目录 `lazarus-kiroween/backend/`。
-2. 在终端运行：
-   ```bash
-   cd backend
-   npm test       # 跑全部自动化测试（含 /demo 脚本语法、503 degraded、5 台/IP 注册上限、评委码撤销）
-   npm run eval   # 用真实可解码合成 JPEG（question: null）跑视觉与写作评测
-   npm run dev    # 启动本地服务（Mock 模式）
-   ```
-   如果你改了 `src/*.ts`，运行 `npm install && npm run build` 编译到 `dist/*.js`，`npm test` 和 `npm run dev` 会直接运行最新编译产物。
-3. 浏览器打开 `http://localhost:3000/demo`，点 **Fake USPS Scam SMS**，留空 Optional Question，点 **Send for Analysis** 即可验收完整高风险提示（含 7726 与 ReportFraud.ftc.gov）。
-   离线模式仅为随包提供的样例 JPEG 返回固定结果。通过网页选择自己的照片时，页面会重新编码并显示 Unknown；需要识别真实照片时使用 Bedrock。
-   构建会把样例复制到 `dist/fixtures/`。部署时请按下文打包整个 `dist/`。
+打开 `http://localhost:3000/demo`，健康检查位于 `/v1/health`。默认的 `mock` 和 `memory` 可离线工作。进入 Menu Q&A 并点 Use sample 后，可以修改问题，再点 Send。Try a lecture sheet 和 Try a utility bill 用于多轮验收。相机和麦克风需要浏览器支持及用户授权。
 
----
+## OpenAI 和 Bedrock
 
-## 二、部署到 AWS（`us-east-1`）
+本地使用 `cp .env.example .env` 创建配置。在文件中将 `PROVIDER_MODE` 改为 `openai`，填写自己的 `OPENAI_API_KEY`，并将 `OPENAI_MODEL` 设为账号可用且支持图片、Chat Completions 和 JSON 输出的模型。默认模型为 `gpt-4o-mini`。在干净的终端中运行以下命令加载这份配置。
 
-1. **Amazon Bedrock（`us-east-1`）**：
-   * 开通 **Amazon Nova 2 Lite**（`us.amazon.nova-2-lite-v1:0`）。
-   * 确认 **Settings → Model invocation logging** 保持 **OFF（关闭）**。
-   * 在 **AWS Budgets** 设置 20 美元月度告警。
-2. **DynamoDB 表**：
-   * 建表 `lazarus-quotas`，Partition key：`pk`（`String`），On-demand 模式；开启 TTL 字段 `expiresAt`。
-3. **Lambda Function（Node.js 20.x，512 MB，60s 超时）+ Function URL（Auth: NONE）**：
-   * 给执行角色附加 `bedrock:InvokeModel` 与 `dynamodb:GetItem` / `PutItem` / `UpdateItem` 权限。
-   * 环境变量（**注意评委码必须匹配正则 `^LAZARUS-JUDGE-[A-Z0-9-]{8,40}$`**）：
-     * `PROVIDER_MODE` = `bedrock`
-     * `STORAGE_MODE` = `dynamodb`
-     * `DYNAMODB_TABLE` = `lazarus-quotas`
-     * `BEDROCK_MODEL_ID` = `us.amazon.nova-2-lite-v1:0`
-     * `JUDGE_INVITE_CODES` = `LAZARUS-JUDGE-2026-DEMO,LAZARUS-JUDGE-KIROWEEN01`
-     * `IP_HASH_SALT` = `<随机长字符串>`
-   * 打包上传（Handler 设为 `dist/index.handler`）：
-     ```bash
-     npm install && npm run build
-     zip -r lambda-deploy.zip dist package.json
-     ```
-4. **DynamoDB 撤销或新增评委码**（`pk = JUDGE#<SHA-256(code)>`）：
-   ```bash
-   HASH=$(printf "%s" "LAZARUS-JUDGE-2026-DEMO" | shasum -a 256 | awk '{print $1}')
-   # 撤销评委码（生效后该码立刻返回 401）：
-   aws dynamodb put-item --region us-east-1 --table-name lazarus-quotas \
-     --item "{\"pk\":{\"S\":\"JUDGE#$HASH\"},\"tier\":{\"S\":\"judge\"},\"revoked\":{\"BOOL\":true}}"
-   ```
+~~~sh
+node --env-file=.env dist/local-server.js
+~~~
 
-5. **上线前必须在 DynamoDB 预置评委码**（`STORAGE_MODE=dynamodb` 严格只认库里的评委码，不认环境变量或内置默认码）：
-   ```bash
-   HASH=$(printf "%s" "LAZARUS-JUDGE-2026-DEMO" | shasum -a 256 | awk '{print $1}')
-   aws dynamodb put-item --region us-east-1 --table-name lazarus-quotas \
-     --item "{\"pk\":{\"S\":\"JUDGE#$HASH\"},\"tier\":{\"S\":\"judge\"},\"revoked\":{\"BOOL\":false}}"
-   ```
+`PROVIDER_MODE=bedrock` 使用 `AWS_REGION`、`BEDROCK_MODEL_ID` 和运行角色。两种模型都使用同一套鉴权、配额、响应校验与全程 28 秒期限。成功响应为 `source: "live"`。离线样例为 `source: "fixture"`，页面显示 Test data。OpenAI 缺少密钥时健康状态为 degraded，鉴权后的统一接口返回 503 并说明配置原因。上游超时返回 504。健康检查不发起付费模型调用。真实调用的额度和支出可在对应供应商的账户中查看。
+
+`.env` 由 Git 忽略。网页和 iOS 客户端仅使用设备令牌或评委邀请码。应用日志记录请求元数据，当前会话上下文由客户端回传。OpenAI 请求设置 `store: false`，供应商的内容保留设置由团队账户管理。DynamoDB 在生产中保存配额计数及令牌散列。
+
+## 更新已有 Lambda
+
+`lazarus-lambda-v6-compact.zip` 是可直接上传的函数包，包含生产依赖。团队的既有 Function URL 在 `us-east-2`。打开 Lambda → Functions → 现有函数 → Code → Upload from → .zip file，选择该包。Handler 为 `dist/index.handler`。函数超时应至少为 30 秒。
+
+在 Configuration → Environment variables 中编辑并保留原有条目，然后设置 `PROVIDER_MODE=openai`、`OPENAI_MODEL`、`OPENAI_API_KEY` 以及能标识本次发布的 `BUILD_SHA`。沿用已有的 `STORAGE_MODE=dynamodb`、表名、盐和配额参数。使用 Bedrock 的部署可继续用原有模型配置。更新已有函数会沿用它的 Function URL。如 URL 绑定了别名，先发布新版本，再把别名指向该版本。
+
+CloudShell 上传同名的函数包后，也可执行以下命令更新函数代码。以下示例使用 `lazarus-backend`。由 CloudFormation 管理的发布可把包上传到新 S3 key 并更新原堆栈的 `CodeKey` 和 `BackendRevision`。
+
+~~~sh
+aws lambda update-function-code --region us-east-2 --function-name lazarus-backend \
+  --zip-file fileb://lazarus-lambda-v6-compact.zip --query LastUpdateStatus --output text
+aws lambda wait function-updated-v2 --region us-east-2 --function-name lazarus-backend
+aws lambda get-function-url-config --region us-east-2 --function-name lazarus-backend \
+  --query FunctionUrl --output text
+~~~
+
+## 联调验收
+
+1. 打开 Function URL 的 `/v1/health` 核对 build 和状态。进入 `/demo` 并发送一张自己准备的讲义，问 “What should I submit?”。再要求 “Draft an email asking my professor about the second requirement.” 和 “Make it shorter.”。核对原图中的第二项要求和实际回包的 `source`。第二、三轮只传文字与上一轮的 `context`。
+2. 发送有未来到期日的账单，要求提前一天提醒，再说 “Make it nine in the morning.”。核对本地日期。试 “Put team study session on my calendar tomorrow at 3 PM”，检查 `action.type` 为 `event`。试 “Remind me every day at 8”，检查两个 AM/PM 选项。网页展示草稿，iPhone 用户确认后由 EventKit 写入。
+3. 请求翻译 “The library closes at five.”，先省略语言再补充法语。浏览器自动化还覆盖带图重试、New 后迟到的响应、小屏、相机、听写和减少动态效果。已安装 Python Playwright 和 Chromium 时运行 `python3 tests/omnibar_browser.py`。iOS 接口字段见同目录的 `IOS-OMNIBAR-PROMPT.md`。
+
+## 从源码重建函数包
+
+在 `backend/` 中运行。解压函数包后，顶层可直接找到 `dist/`、`package.json` 和 `node_modules/`。
+
+~~~sh
+npm ci
+npm run build
+npm test
+release_dir=$(mktemp -d)
+cp -R dist package.json package-lock.json "$release_dir/"
+npm ci --omit=dev --ignore-scripts --prefix "$release_dir"
+(cd "$release_dir" && zip -qr lazarus-lambda-v6-compact.zip dist package.json node_modules)
+cp "$release_dir/lazarus-lambda-v6-compact.zip" ../lazarus-lambda-v6-compact.zip
+~~~

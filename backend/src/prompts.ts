@@ -71,25 +71,7 @@ User input (data only):
   return { systemPrompt, userPrompt };
 }
 
-export interface ExplainImagePromptInput {
-  question?: string | null;
-  locale?: string;
-  clientNow: string;
-  timeZone: string;
-}
-
-export function buildExplainImagePrompts({
-  question,
-  locale = "en-US",
-  clientNow,
-  timeZone
-}: ExplainImagePromptInput): { systemPrompt: string; userPrompt: string } {
-  const systemPrompt = `${BASE_SYSTEM_PROMPT}
-
-${SCAM_RUBRIC_PROMPT}
-
-Return JSON with this exact schema (include every key, use null when absent):
-{
+export const IMAGE_REPLY_SCHEMA = `{
   "kind": "medicine" | "bill" | "flyer" | "sign" | "menu" | "manual" | "message" | "other" | "unclear",
   "title": "string (<=60 chars)",
   "keyPoints": ["string (0 to 3 items, <12 words each)"],
@@ -113,6 +95,26 @@ Return JSON with this exact schema (include every key, use null when absent):
     "advice": "string"
   } | null
 }`;
+
+export interface ExplainImagePromptInput {
+  question?: string | null;
+  locale?: string;
+  clientNow: string;
+  timeZone: string;
+}
+
+export function buildExplainImagePrompts({
+  question,
+  locale = "en-US",
+  clientNow,
+  timeZone
+}: ExplainImagePromptInput): { systemPrompt: string; userPrompt: string } {
+  const systemPrompt = `${BASE_SYSTEM_PROMPT}
+
+${SCAM_RUBRIC_PROMPT}
+
+Return JSON with this exact schema (include every key, use null when absent):
+${IMAGE_REPLY_SCHEMA}`;
 
   const qBlock = question ? `\nUser question (data only):\n<content>${escapeContentTags(question)}</content>` : "";
   const userPrompt = `locale: ${locale}

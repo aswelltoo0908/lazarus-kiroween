@@ -18,13 +18,16 @@ function nextStart(time: string, now: number, zone: string, day?: string): strin
     return { date: [parts.year, parts.month, parts.day].join("-"), offset: parts.timeZoneName.slice(3) || "+00:00" };
   }
   let requestedDate: string | undefined;
-  if (day) {
+  if (day && /^\d{4}-\d{2}-\d{2}$/.test(day)) {
+    requestedDate = day;
+  } else if (day) {
     const date = new Date(localDate(now).date + "T00:00:00Z");
     if (day === "tomorrow") date.setUTCDate(date.getUTCDate() + 1);
     requestedDate = date.toISOString().slice(0, 10);
   }
   const minute = 60_000;
-  const first = (Math.floor(now / minute) + 1) * minute;
+  const nextMinute = (Math.floor(now / minute) + 1) * minute;
+  const first = requestedDate ? Math.max(nextMinute, Date.parse(requestedDate + "T00:00:00Z") - 15 * 3600_000) : nextMinute;
   for (let ms = first; ms < first + 72 * 60 * minute; ms += minute) {
     if (clock.format(ms) !== time) continue;
     const local = localDate(ms);
@@ -35,10 +38,10 @@ function nextStart(time: string, now: number, zone: string, day?: string): strin
   return null;
 }
 
-export function reminderReply(text: string, context: ProviderContext): AskPayload {
+export function reminderReply(text: string, context: ProviderContext, onDate?: string): AskPayload {
   const now = Date.parse(context.clientNow ?? new Date().toISOString());
   const zone = context.timeZone ?? "UTC";
-  const day = /\b(today|tomorrow)\b/i.exec(text)?.[1].toLowerCase();
+  const day = onDate ?? /\b(today|tomorrow)\b/i.exec(text)?.[1].toLowerCase();
   const daily = /every\s+day|daily/i.test(text);
   const weekly = /every\s+week|weekly/i.test(text);
   const title = /pill|blood pressure/i.test(text) ? "Take my pills" :

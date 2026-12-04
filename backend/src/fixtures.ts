@@ -9,7 +9,8 @@ export const fixtureImages = {
   usps: loadFixture("usps-scam.jpg"),
   pill: loadFixture("pill-bottle.jpg"),
   menu: loadFixture("ramen-menu.jpg"),
-  bill: loadFixture("utility-bill.jpg")
+  bill: loadFixture("utility-bill.jpg"),
+  lecture: loadFixture("lecture-notes.jpg")
 };
 
 export function identifyFixture(image: Uint8Array): string | undefined {

@@ -1,3 +1,5 @@
+import type { TurnInput } from "./turn.js";
+
 export type ActionType = "reminder" | "event";
 export type RecurrenceType = "daily" | "weekly" | "none" | null;
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
@@ -84,7 +86,8 @@ export interface ProviderResult {
 
 export interface ProviderContext {
   signal?: AbortSignal;
-  task?: "ask" | "explain-image" | "write";
+  task?: "ask" | "explain-image" | "write" | "turn";
+  turn?: TurnInput;
   text?: string;
   question?: string | null;
   clientNow?: string;
@@ -162,7 +165,7 @@ export interface HttpResponse {
 
 export class UpstreamUnavailableError extends Error {
   readonly code = "upstream-unavailable";
-  constructor(message = "Model service is temporarily unavailable.") {
+  constructor(message = "Model service is temporarily unavailable.", readonly retryable = true) {
     super(message);
     this.name = "UpstreamUnavailableError";
   }

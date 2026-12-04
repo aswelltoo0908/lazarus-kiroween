@@ -19,3 +19,5 @@ ios/*.xcodeproj/
 # SwiftPM (swift test in ios/LazarusKit)
 .build/
 .swiftpm/
+
+node_modules/

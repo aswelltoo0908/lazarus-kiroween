@@ -1,3 +1,5 @@
+import { mockTextTurn, mockPhotoTurn } from "./mock-turn.js";
+import { OpenAIProvider } from "./openai.js";
 import { reminderReply } from "./reminders.js";
 import { identifyFixture } from "./fixtures.js";
 import { detectPromptInjection } from "./schema.js";
@@ -24,6 +26,8 @@ export class MockProvider implements ModelProvider {
 
   async completeText(_systemPrompt: string, _userPrompt: string, context: ProviderContext = {}): Promise<ProviderResult> {
     const task = context.task || "ask";
+
+    if (task === "turn" && context.turn) return { rawText: JSON.stringify(mockTextTurn(context.turn)) };
 
     if (task === "write") {
       const text = String(context.text || "").trim();
@@ -86,8 +90,17 @@ export class MockProvider implements ModelProvider {
     imageBytes: Uint8Array,
     context: ProviderContext = {}
   ): Promise<ProviderResult> {
+    const sample = this.fixtureVision(imageBytes, context.question);
+    if (context.task === "turn" && context.turn) {
+      const observation = JSON.parse(sample.rawText);
+      return { rawText: JSON.stringify(mockPhotoTurn(context.turn, observation)) };
+    }
+    return sample;
+  }
+
+  private fixtureVision(imageBytes: Uint8Array, question?: string | null): ProviderResult {
     const fixture = identifyFixture(imageBytes);
-    if (fixture && detectPromptInjection(context.question || "")) {
+    if (fixture && detectPromptInjection(question || "")) {
       return {
         rawText: JSON.stringify({
           kind: "message",
@@ -151,8 +164,9 @@ export class MockProvider implements ModelProvider {
           title: "Japanese Ramen Menu",
           keyPoints: ["Tonkotsu Ramen: rich pork bone broth", "Spicy Miso option available", "Gyoza side order listed"],
           sentences: [
-            "This looks like a ramen menu with pork broth and miso options.",
-            "Ask your server if you need vegetarian or allergy details."
+            "The menu lists pork broth in the tonkotsu ramen.",
+            "It does not label vegetarian dishes or wheat allergens.",
+            "Ask the restaurant to confirm the broth, noodles, and dumpling ingredients."
           ],
           action: null,
           needsClarification: null,
@@ -162,14 +176,20 @@ export class MockProvider implements ModelProvider {
       };
     }
 
+    if (fixture === "lecture") return {
+      rawText: JSON.stringify({ kind: "other", title: "Seminar 101 field report",
+        keyPoints: ["1. Submit a field report.", "2. Include two annotated sources."],
+        sentences: ["Submit a field report with two annotated sources."], action: null, needsClarification: null, risk: null })
+    };
+
     if (fixture === "bill") {
       return {
         rawText: JSON.stringify({
           kind: "bill",
           title: "Monthly Utility Statement",
-          keyPoints: ["Shows statement balance and due date", "Pay through official provider portal"],
+          keyPoints: ["Balance due: $84.20", "Due date: December 18, 2026"],
           sentences: [
-            "This looks like a monthly utility bill.",
+            "The $84.20 balance is due December 18, 2026.",
             "Check the due date and pay only through your official account."
           ],
           action: null,
@@ -184,10 +204,10 @@ export class MockProvider implements ModelProvider {
       rawText: JSON.stringify({
         kind: "unclear",
         title: "Could not read image in Mock mode",
-        keyPoints: ["Offline test mode uses built-in samples", "Switch to Bedrock for real photo OCR"],
+        keyPoints: ["Offline test mode uses built-in samples", "Live mode can read other photos"],
         sentences: [
           "Offline test mode only recognizes the built-in samples.",
-          "Connect Amazon Bedrock to analyze arbitrary uploaded photos."
+          "Try a built-in sample, or retake the photo in live mode."
         ],
         action: null,
         needsClarification: null,
@@ -223,7 +243,7 @@ export class BedrockProvider implements ModelProvider {
     return this.client;
   }
 
-  private async converse(systemPrompt: string, contentBlocks: unknown[], requestSignal?: AbortSignal): Promise<ProviderResult> {
+  private async converse(systemPrompt: string, contentBlocks: unknown[], requestSignal?: AbortSignal, maxTokens = 700): Promise<ProviderResult> {
     const { ConverseCommand } = await import("@aws-sdk/client-bedrock-runtime");
     const client = await this.getClient();
     const controller = new AbortController();
@@ -237,7 +257,7 @@ export class BedrockProvider implements ModelProvider {
           modelId: this.modelId,
           system: [{ text: systemPrompt }],
           messages: [{ role: "user", content: contentBlocks as never }],
-          inferenceConfig: { maxTokens: 700, temperature: 0.1 }
+          inferenceConfig: { maxTokens, temperature: 0.1 }
         }),
         { abortSignal: controller.signal }
       );
@@ -261,22 +281,23 @@ export class BedrockProvider implements ModelProvider {
   }
 
   async completeText(systemPrompt: string, userPrompt: string, context?: ProviderContext): Promise<ProviderResult> {
-    return this.converse(systemPrompt, [{ text: userPrompt }], context?.signal);
+    return this.converse(systemPrompt, [{ text: userPrompt }], context?.signal, context?.task === "turn" ? 2200 : 700);
   }
 
   async completeVision(systemPrompt: string, userPrompt: string, imageBytes: Uint8Array, context?: ProviderContext): Promise<ProviderResult> {
     return this.converse(systemPrompt, [
       { image: { format: "jpeg", source: { bytes: imageBytes } } },
       { text: userPrompt }
-    ], context?.signal);
+    ], context?.signal, context?.task === "turn" ? 2200 : 700);
   }
 }
 
 export function createProvider(env: Record<string, string | undefined> = process.env): ModelProvider {
-  const mode = (env.PROVIDER_MODE || "mock").toLowerCase();
-  const modelId = env.BEDROCK_MODEL_ID || "us.amazon.nova-2-lite-v1:0";
+  const mode = (env.PROVIDER_MODE ?? "mock").trim().toLowerCase();
+  if (mode === "openai") return new OpenAIProvider(env.OPENAI_API_KEY?.trim(), env.OPENAI_MODEL?.trim() || "gpt-4o-mini");
   if (mode === "bedrock") {
-    return new BedrockProvider({ region: env.AWS_REGION || "us-east-1", modelId });
+    return new BedrockProvider({ region: env.AWS_REGION || "us-east-1", modelId: env.BEDROCK_MODEL_ID });
   }
-  return new MockProvider(modelId);
+  if (mode === "mock") return new MockProvider();
+  throw new Error("Set PROVIDER_MODE to openai, bedrock, or mock.");
 }

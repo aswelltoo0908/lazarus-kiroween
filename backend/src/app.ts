@@ -1,3 +1,4 @@
+import { nextContext, readTurn, TEXT_TURN_SYSTEM, VISION_TURN_SYSTEM, turnPrompt, validateTurn } from "./turn.js";
 import crypto from "node:crypto";
 import {
   MAX_BODY_BYTES,
@@ -98,7 +99,7 @@ async function runWithRetry<T>(
         return { ok: false, status: 504, code: "timeout", message: "The request timed out. Please try again.", retryable: true };
       }
       if (err instanceof UpstreamUnavailableError) {
-        return { ok: false, status: 503, code: "upstream-unavailable", message: err.message, retryable: true };
+        return { ok: false, status: 503, code: "upstream-unavailable", message: err.message, retryable: err.retryable };
       }
       return {
         ok: false,
@@ -209,7 +210,7 @@ export function createApp(options: CreateAppOptions = {}): { handleRequest: (req
       return htmlResponse(200, renderDemoHtml());
     }
 
-    if (normalizedMethod !== "POST" || !["/v1/ask", "/v1/explain-image", "/v1/write"].includes(normalizedPath)) {
+    if (normalizedMethod !== "POST" || !["/v1/ask", "/v1/explain-image", "/v1/write", "/v1/turn"].includes(normalizedPath)) {
       return errorResponse(404, requestId, "invalid-request", "That endpoint does not exist.", false);
     }
 
@@ -247,16 +248,17 @@ export function createApp(options: CreateAppOptions = {}): { handleRequest: (req
     // If provider probe reports unavailable, fail fast with 503 per contract §6.1
     if (typeof prov.isAvailable === "function") {
       let available = false;
+      let failure = new UpstreamUnavailableError();
       try {
         available = await prov.isAvailable(signal);
-      } catch {
-        available = false;
+      } catch (err) {
+        if (err instanceof UpstreamUnavailableError) failure = err;
       }
       signal.throwIfAborted();
       if (!available) {
         markUpstreamStatus(false);
         logMetadata(logger, { requestId, endpoint: normalizedPath, status: 503, tokenTier: tokenInfo.tier, errorCode: "upstream-unavailable", latencyMs: Date.now() - startMs });
-        return errorResponse(503, requestId, "upstream-unavailable", "The AI service is temporarily unavailable. Please try again.", true);
+        return errorResponse(503, requestId, failure.code, failure.message, normalizedPath === "/v1/turn" ? failure.retryable : true);
       }
     }
 
@@ -273,6 +275,29 @@ export function createApp(options: CreateAppOptions = {}): { handleRequest: (req
 
     if (body.locale !== "en-US") {
       return errorResponse(400, requestId, "unsupported-locale", "Only en-US is supported right now.", false);
+    }
+
+    if (normalizedPath === "/v1/turn") {
+      const checked = readTurn(body);
+      if (!checked.ok) return errorResponse(400, requestId, "invalid-request", checked.error);
+      const input = checked.value;
+      const image = input.imageBase64 ? decodeAndValidateJpegBase64(input.imageBase64) : null;
+      if (image && !image.ok) return errorResponse(image.status, requestId, image.code, image.error);
+      const prompt = turnPrompt(input);
+      const context = { signal, task: "turn" as const, turn: input, question: input.text, clientNow: input.clientNow, timeZone: input.timeZone };
+      const outcome = await runWithRetry(signal, (_attempt, error) => {
+        const request = error ? prompt + "\nReturn the specified JSON. Validation error: " + error : prompt;
+        return image ? prov.completeVision(VISION_TURN_SYSTEM, request, image.bytes, context) :
+          prov.completeText(TEXT_TURN_SYSTEM, request, context);
+      }, raw => validateTurn(raw, Boolean(image), source === "live" && detectPromptInjection(input.text), input.timeZone, input), null, markUpstreamStatus);
+      if (!outcome.ok) {
+        logMetadata(logger, { requestId, endpoint: normalizedPath, status: outcome.status, errorCode: outcome.code, latencyMs: Date.now() - startMs });
+        return errorResponse(outcome.status, requestId, outcome.code, outcome.code === "generation-failed" ?
+          "Could not complete this request. Please try again." : outcome.message, outcome.retryable);
+      }
+      const { kind, reply } = outcome.value.turn;
+      logMetadata(logger, { requestId, endpoint: normalizedPath, status: 200, retried: outcome.retried, latencyMs: Date.now() - startMs });
+      return jsonResponse(200, { requestId, source, kind, reply, context: nextContext(input, outcome.value) });
     }
 
     if (normalizedPath === "/v1/ask") {
@@ -314,7 +339,7 @@ export function createApp(options: CreateAppOptions = {}): { handleRequest: (req
 
       if (!outcome.ok) {
         logMetadata(logger, { requestId, endpoint: "/v1/ask", status: outcome.status, tokenTier: tokenInfo.tier, errorCode: outcome.code, latencyMs: Date.now() - startMs });
-        return errorResponse(outcome.status, requestId, outcome.code, outcome.message, outcome.retryable);
+        return errorResponse(outcome.status, requestId, outcome.code, outcome.message, outcome.status === 503 || outcome.retryable);
       }
 
       logMetadata(logger, { requestId, endpoint: "/v1/ask", status: 200, tokenTier: tokenInfo.tier, retried: outcome.retried, fallback: outcome.fallbackUsed, latencyMs: Date.now() - startMs });
@@ -358,7 +383,7 @@ export function createApp(options: CreateAppOptions = {}): { handleRequest: (req
 
       if (!outcome.ok) {
         logMetadata(logger, { requestId, endpoint: "/v1/explain-image", status: outcome.status, tokenTier: tokenInfo.tier, errorCode: outcome.code, latencyMs: Date.now() - startMs });
-        return errorResponse(outcome.status, requestId, outcome.code, outcome.message, outcome.retryable);
+        return errorResponse(outcome.status, requestId, outcome.code, outcome.message, outcome.status === 503 || outcome.retryable);
       }
 
       logMetadata(logger, { requestId, endpoint: "/v1/explain-image", status: 200, tokenTier: tokenInfo.tier, retried: outcome.retried, fallback: outcome.fallbackUsed, latencyMs: Date.now() - startMs });
@@ -401,7 +426,7 @@ export function createApp(options: CreateAppOptions = {}): { handleRequest: (req
 
     if (!outcome.ok) {
       logMetadata(logger, { requestId, endpoint: "/v1/write", status: outcome.status, tokenTier: tokenInfo.tier, errorCode: outcome.code, latencyMs: Date.now() - startMs });
-      return errorResponse(outcome.status, requestId, outcome.code, outcome.message, outcome.retryable);
+      return errorResponse(outcome.status, requestId, outcome.code, outcome.message, outcome.status === 503 || outcome.retryable);
     }
 
     logMetadata(logger, { requestId, endpoint: "/v1/write", status: 200, tokenTier: tokenInfo.tier, retried: outcome.retried, latencyMs: Date.now() - startMs });

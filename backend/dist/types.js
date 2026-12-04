@@ -1,7 +1,9 @@
 export class UpstreamUnavailableError extends Error {
+    retryable;
     code = "upstream-unavailable";
-    constructor(message = "Model service is temporarily unavailable.") {
+    constructor(message = "Model service is temporarily unavailable.", retryable = true) {
         super(message);
+        this.retryable = retryable;
         this.name = "UpstreamUnavailableError";
     }
 }
