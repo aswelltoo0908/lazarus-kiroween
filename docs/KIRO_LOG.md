@@ -95,3 +95,9 @@ Not verified:
 - No signed installation (Sideloadly) and no on-device run were performed. No device result is claimed.
 - Microphone, speech recognition, EventKit writes, speaker routing, and Dynamic Type at the largest size are verified only by that user step on the iPhone 6.
 - Whether the Kiro hooks fired during this session: not recorded.
+
+## 2026-12-04: Final documentation and Settings convenience
+Task: rewrite `README.md` (live judge portal, three capabilities, backend, verification commands, links) and add a "Use Official Cloud URL" button to `SettingsViewController`. The button fills the official Lambda URL, saves it, and switches to live mode. `AppSettingsStore` is unchanged.
+Base commit: `5c93b4b`; `ios/` had uncommitted changes (the Settings button).
+Checks: `swift test` in `ios/LazarusKit`: 332 tests, 0 failures. `check-ios12-apis.sh`: OK (88 files). Debug build host check: `REMOTE_XCODEBUILD_OK (Debug)`. README contains no forbidden Apple/Siri names.
+Not verified: the new button was not run on a device or in the simulator; no UI test covers it.

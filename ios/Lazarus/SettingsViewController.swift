@@ -35,6 +35,8 @@ final class SettingsViewController: UIViewController, UITextFieldDelegate {
     // Backend_URL (12.3, 12.5)
     private let backendHeader = UIFactory.makeLabel(text: Copy.backendURLLabel, style: .headline)
     private let backendField = UIFactory.makeTextField(placeholder: Copy.backendURLPlaceholder)
+    private let officialCloudButton = UIFactory.makeButton(title: "Use Official Cloud URL", style: .secondary)
+    private static let officialCloudURL = "https://iyjuqlx2pmu3kfgnpguupgfuhi0auvkk.lambda-url.us-east-2.on.aws"
     private let backendSaveButton = UIFactory.makeButton(title: Copy.save, style: .primary)
     private let backendClearButton = UIFactory.makeButton(title: Copy.clear, style: .secondary)
     private let backendMessageLabel = UIFactory.makeLabel(style: .body, color: Palette.errorText)
@@ -140,6 +142,8 @@ final class SettingsViewController: UIViewController, UITextFieldDelegate {
         backendField.returnKeyType = .done
         backendField.delegate = self
         content.addArranged(backendField)
+        officialCloudButton.addTarget(self, action: #selector(useOfficialCloudTapped), for: .touchUpInside)
+        content.addArranged(officialCloudButton)
 
         backendSaveButton.addTarget(self, action: #selector(saveBackendTapped), for: .touchUpInside)
         backendClearButton.addTarget(self, action: #selector(clearBackendTapped), for: .touchUpInside)
@@ -241,6 +245,18 @@ final class SettingsViewController: UIViewController, UITextFieldDelegate {
         }
     }
 
+    /// One-tap helper: fills and saves the official Backend_URL, then switches to Live mode.
+    /// Only runs on an explicit tap; sends nothing.
+    @objc private func useOfficialCloudTapped() {
+        view.endEditing(true)
+        backendField.text = SettingsViewController.officialCloudURL
+        saveBackendURL()
+        if settings.setMode(.live) {
+            setMessage(nil, on: modeMessageLabel)
+        }
+        refreshModeButtons()
+        onSettingsChanged?()
+    }
     /// Removes the Backend_URL and switches to Fixture_Mode (12.5).
     @objc private func clearBackendTapped() {
         view.endEditing(true)
